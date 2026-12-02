@@ -1774,6 +1774,10 @@ function renderChart() {
   }
 }
 
+function arrivalM(m) {
+  return m.startM + (m.rtHours / 2 / 24) / DAYS_PER_MONTH;
+}
+
 function renderScrubberStatus() {
   const t = state.cursorM;
   document.getElementById("scrubTime").textContent = fmtYM(t);
@@ -1794,7 +1798,7 @@ function renderScrubberStatus() {
 
   const visited = new Set();
   DATA.missions.forEach(m => {
-    if (m.startM <= t && m.dest !== "Earth" && m.dest !== "Mars") visited.add(m.dest);
+    if (arrivalM(m) <= t && m.dest !== "Earth" && m.dest !== "Mars") visited.add(m.dest);
   });
 
   document.getElementById("scrubStatus").innerHTML =
@@ -1813,7 +1817,7 @@ function renderBodies() {
 
   BODY_ORDER.forEach(b => {
     const ms = DATA.missions.filter(m => m.dest === b.name);
-    const msNow = ms.filter(m => m.startM <= t);
+    const msNow = ms.filter(m => arrivalM(m) <= t);
     if (msNow.length > 0) visitedNow++;
     const cO = ms.filter(m => m.type === "O").length;
     const cHO = ms.filter(m => m.type === "HO").length;
