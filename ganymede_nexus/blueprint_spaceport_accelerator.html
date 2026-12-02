@@ -856,9 +856,9 @@ document.getElementById("chkDims").addEventListener("change", e => {
 });
 
 document.querySelectorAll(".subsys, .callout-node").forEach(el => {
-  const act = () => selectSubsys(el.dataset.id);
+  const act = e => { e.stopPropagation(); selectSubsys(el.dataset.id); };
   el.addEventListener("click", act);
-  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } });
 });
 
 renderMenu();
