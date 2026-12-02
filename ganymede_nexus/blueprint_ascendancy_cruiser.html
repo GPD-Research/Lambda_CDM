@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blueprint — USSC Ascendancy-Class Warp Cruiser (The Ganymede Nexus)</title>
+<style>
+  :root {
+    --bp-bg: #051124;
+    --bp-grid: rgba(56, 189, 248, 0.07);
+    --bp-grid-hi: rgba(56, 189, 248, 0.16);
+    --panel: #081a34;
+    --panel-2: #0c2345;
+    --border: #1b3b6b;
+    --border-hi: #38bdf8;
+    --text: #e6f1ff;
+    --muted: #8cb2db;
+    --dim: #5c7fa8;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.16);
+    --amber: #fbbf24;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --rose: #fb7185;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(var(--bp-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px),
+      linear-gradient(var(--bp-grid-hi) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid-hi) 1px, transparent 1px);
+    background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  }
+  .topnav {
+    background: rgba(5, 17, 36, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(6px);
+  }
+  .topnav .brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .topnav nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topnav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel);
+  }
+  .topnav a:hover { color: #fff; border-color: var(--cyan); }
+  .topnav a.active {
+    color: #fff;
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+    font-weight: 600;
+  }
+
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 16px 20px 44px;
+  }
+  .title-block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    border: 1px solid var(--border-hi);
+    background: rgba(8, 26, 52, 0.9);
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f4faff;
+  }
+  .title-block .sub {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stamp {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cyan);
+    text-align: right;
+    border-left: 1px solid var(--border);
+    padding-left: 14px;
+  }
+  .stamp div { line-height: 1.5; }
+
+  .toolbar {
+    margin-top: 12px;
+    background: rgba(8, 26, 52, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .grp-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: var(--mono);
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: #fff;
+    font-weight: 700;
+  }
+  label.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  label.chk input { accent-color: var(--cyan); }
+
+  .telemetry {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .tel-card {
+    background: rgba(8, 26, 52, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 11px;
+  }
+  .tel-card .k {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--dim);
+  }
+  .tel-card .v {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .main-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 1060px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .sheet {
+    background: rgba(5, 18, 38, 0.95);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+  }
+  svg#blueprint {
+    display: block;
+    width: 100%;
+    min-width: 860px;
+    height: auto;
+  }
+  .callout-node { cursor: pointer; }
+  .callout-node:hover circle, .callout-node.selected circle {
+    fill: #38bdf8;
+    stroke: #ffffff;
+  }
+  .callout-node:hover text, .callout-node.selected text {
+    fill: #051124;
+  }
+  .subsys { cursor: pointer; transition: opacity 0.15s ease; }
+  .subsys.highlight { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.95)); }
+
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: rgba(8, 26, 52, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .spec-list {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 5px 8px;
+    font-size: 12px;
+  }
+  .spec-list .k { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .spec-list .v { color: var(--text); }
+  .subsys-menu {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .subsys-btn {
+    text-align: left;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .subsys-btn:hover { border-color: var(--cyan); }
+  .subsys-btn.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    font-weight: 600;
+  }
+  .num-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--cyan);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .ref-art {
+    margin-top: 12px;
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #020812;
+  }
+  .ref-art.show { display: block; }
+  .ref-art img { display: block; width: 100%; height: auto; }
+
+  .table-card {
+    margin-top: 12px;
+    background: rgba(8, 26, 52, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+  .table-card h2 {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: var(--mono); }
+
+  @keyframes pulseWarp {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.95; }
+  }
+  @keyframes plumeFlicker {
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1.0; }
+  }
+  .anim-warp { animation: pulseWarp 2.4s ease-in-out infinite; }
+  .anim-plume { animation: plumeFlicker 0.9s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="topnav">
+  <div class="brand">The Ganymede Nexus · Technical Appendix</div>
+  <nav>
+    <a href="warp_fleet_timeline.html">Fleet Timeline</a>
+    <a href="blueprint_ascendancy_cruiser.html" class="active">Ascendancy Cruiser Blueprint</a>
+    <a href="blueprint_spaceport_accelerator.html">Spaceport Accelerator Blueprint</a>
+    <a href="outline/The_Ganymede_Nexus_Master_Outline_Technical_Appendix.pdf">Master Outline (PDF)</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div class="title-block">
+    <div>
+      <h1>DWG-01 · USSC Ascendancy-Class Warp Cruiser</h1>
+      <div class="sub">Longitudinal Elevation, Aft Cross-Section (A–A), Superconducting Waveguide Lattice &amp; Prototype Scale Comparison</div>
+    </div>
+    <div class="stamp">
+      <div>CLASS: ASCENDANCY (5 HULLS)</div>
+      <div>CRUISE: 0.23c WARP · 1g INTERIOR</div>
+      <div>LOA: ~2,820 m · ION TUBES: 4 × 2,000 m</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="grp" id="modeBtns">
+      <span class="grp-label">Drive Mode</span>
+      <button class="btn active" data-mode="warp">Warp Cruise (0.23c)</button>
+      <button class="btn" data-mode="ion">Orbital Ion Ops (±50°)</button>
+      <button class="btn" data-mode="dock">Docking (Cold-Gas RCS)</button>
+    </div>
+    <div class="grp">
+      <label class="chk"><input type="checkbox" id="chkBubble" checked /> Warp Metric Shell</label>
+      <label class="chk"><input type="checkbox" id="chkLattice" checked /> Waveguide Lattice</label>
+      <label class="chk"><input type="checkbox" id="chkVectors" checked /> ±50° Nozzle Cones &amp; RCS</label>
+      <label class="chk"><input type="checkbox" id="chkDims" checked /> Dimensions &amp; Callouts</label>
+      <label class="chk"><input type="checkbox" id="chkArt" /> Show Cutaway Reference Art</label>
+    </div>
+  </div>
+
+  <div class="telemetry" id="telemetryBar"></div>
+
+  <div class="main-grid">
+    <div>
+      <div class="sheet">
+        <svg id="blueprint" viewBox="0 0 1120 670" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="ionPlume" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.08" />
+            </radialGradient>
+            <pattern id="latticePat" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M 0 8 L 8 0 L 16 8 L 8 16 Z" fill="none" stroke="rgba(167,139,250,0.42)" stroke-width="0.9" />
+            </pattern>
+            <marker id="dimArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38bdf8" />
+            </marker>
+          </defs>
+
+          <!-- Sheet Border & Title Marks -->
+          <rect x="8" y="8" width="1104" height="654" fill="none" stroke="#1b3b6b" stroke-width="1.4" />
+          <text x="22" y="28" fill="#8cb2db" font-family="var(--mono)" font-size="11" font-weight="700">VIEW 1: LONGITUDINAL ELEVATION &amp; STRUCTURAL CUTAWAY (SCALE 1 : 2,800)</text>
+          <text x="804" y="28" fill="#8cb2db" font-family="var(--mono)" font-size="11" font-weight="700">VIEW 2: AFT SECTION A–A</text>
+
+          <!-- Centerline -->
+          <line x1="28" y1="210" x2="770" y2="210" stroke="rgba(56,189,248,0.28)" stroke-dasharray="10 5 2 5" stroke-width="1" />
+
+          <!-- LAYER: Warp Bubble Metric Field -->
+          <g id="layerBubble">
+            <!-- Outer contraction-ahead / expansion-behind warp envelope -->
+            <path d="M 48 210 C 48 92, 230 74, 445 78 C 635 82, 745 112, 756 210 C 745 308, 635 338, 445 342 C 230 346, 48 328, 48 210 Z"
+                  fill="rgba(56,189,248,0.06)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="7 4" class="anim-warp" />
+            <!-- Fore spacetime contraction ripples -->
+            <path d="M 36 150 Q 18 210 36 270" fill="none" stroke="#7dd3fc" stroke-width="1.2" opacity="0.7" />
+            <path d="M 24 166 Q 10 210 24 254" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.45" />
+            <!-- Aft spacetime expansion ripples -->
+            <path d="M 762 140 Q 786 210 762 280" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0.7" />
+            <path d="M 776 156 Q 802 210 776 264" fill="none" stroke="#a78bfa" stroke-width="1" opacity="0.45" />
+            <text x="64" y="96" fill="#7dd3fc" font-family="var(--mono)" font-size="9.5">SPACE CONTRACTION (FORE)</text>
+            <text x="598" y="96" fill="#c4b5fd" font-family="var(--mono)" font-size="9.5">SPACE EXPANSION (AFT)</text>
+          </g>
+
+          <!-- LAYER: Superconducting Waveguide Lattice (Exotic Matter Circulation Cage) -->
+          <g id="layerLattice" class="subsys" data-id="5">
+            <rect x="132" y="128" width="232" height="164" rx="18" fill="url(#latticePat)" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 2" />
+            <!-- Top & bottom exotic-matter circulation manifolds -->
+            <line x1="138" y1="136" x2="358" y2="136" stroke="#c4b5fd" stroke-width="2" />
+            <line x1="138" y1="284" x2="358" y2="284" stroke="#c4b5fd" stroke-width="2" />
+            <text x="248" y="122" text-anchor="middle" fill="#c4b5fd" font-family="var(--mono)" font-size="9.5">SUPERCONDUCTING WAVEGUIDE LATTICE (EXOTIC MEDIUM)</text>
+          </g>
+
+          <!-- 01: Fore Nose Dome + Cold-Gas RCS -->
+          <g class="subsys" data-id="1">
+            <path d="M 102 152 C 74 162, 66 184, 66 210 C 66 236, 74 258, 102 268 L 138 268 L 138 152 Z"
+                  fill="#0b2244" stroke="#7dd3fc" stroke-width="1.6" />
+            <!-- 5-deck interior lines (1g vertical deck stack) -->
+            <line x1="102" y1="170" x2="136" y2="170" stroke="#38bdf8" stroke-width="0.9" opacity="0.7" />
+            <line x1="102" y1="190" x2="136" y2="190" stroke="#38bdf8" stroke-width="0.9" opacity="0.7" />
+            <line x1="102" y1="210" x2="136" y2="210" stroke="#38bdf8" stroke-width="0.9" opacity="0.7" />
+            <line x1="102" y1="230" x2="136" y2="230" stroke="#38bdf8" stroke-width="0.9" opacity="0.7" />
+            <line x1="102" y1="250" x2="136" y2="250" stroke="#38bdf8" stroke-width="0.9" opacity="0.7" />
+            <!-- RCS Pods top/bottom/fore -->
+            <rect x="82" y="144" width="14" height="8" rx="2" fill="#fbbf24" stroke="#fff" stroke-width="0.8" />
+            <rect x="82" y="268" width="14" height="8" rx="2" fill="#fbbf24" stroke="#fff" stroke-width="0.8" />
+          </g>
+
+          <!-- 02: Consumable Storage Spheres (Water, O2, Propellant Precursors) -->
+          <g class="subsys" data-id="2">
+            <rect x="138" y="148" width="64" height="124" fill="rgba(14,40,78,0.75)" stroke="#38bdf8" stroke-width="1.2" />
+            <circle cx="156" cy="174" r="13" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.2" />
+            <circle cx="184" cy="174" r="13" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2" />
+            <circle cx="156" cy="210" r="13" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2" />
+            <circle cx="184" cy="210" r="13" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.2" />
+            <circle cx="156" cy="246" r="13" fill="rgba(251,191,36,0.20)" stroke="#fbbf24" stroke-width="1.2" />
+            <circle cx="184" cy="246" r="13" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2" />
+          </g>
+
+          <!-- 03: Conjoined Antimatter / Energy Concentration Spheres + Toroidal Collars -->
+          <g class="subsys" data-id="3">
+            <rect x="202" y="144" width="152" height="132" fill="rgba(8,26,52,0.5)" stroke="#38bdf8" stroke-width="1.2" />
+            <circle cx="246" cy="210" r="42" fill="url(#coreGlow)" stroke="#e0f2fe" stroke-width="1.6" />
+            <circle cx="312" cy="210" r="42" fill="url(#coreGlow)" stroke="#e0f2fe" stroke-width="1.6" />
+            <!-- Heavy toroidal containment collars -->
+            <rect x="206" y="152" width="12" height="116" rx="3" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="1.2" />
+            <rect x="273" y="152" width="12" height="116" rx="3" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="1.2" />
+            <rect x="338" y="152" width="12" height="116" rx="3" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="1.2" />
+          </g>
+
+          <!-- 04: Aft Bulkhead & Quad 2 km Linear Magnetic Ion Accelerator Tubes -->
+          <g class="subsys" data-id="4">
+            <!-- Heavy thrust bulkhead -->
+            <rect x="354" y="140" width="18" height="140" rx="3" fill="#17345e" stroke="#7dd3fc" stroke-width="1.5" />
+            <!-- 4 Parallel 2 km Accelerator Tubes (drawn 372 -> 680 = 308 px representing 2,000 m) -->
+            <!-- Tube 1 (top) -->
+            <rect x="372" y="148" width="308" height="22" rx="4" fill="#0a2448" stroke="#38bdf8" stroke-width="1.3" />
+            <!-- Tube 2 (upper-mid) -->
+            <rect x="372" y="180" width="308" height="22" rx="4" fill="#0a2448" stroke="#38bdf8" stroke-width="1.3" />
+            <!-- Tube 3 (lower-mid) -->
+            <rect x="372" y="218" width="308" height="22" rx="4" fill="#0a2448" stroke="#38bdf8" stroke-width="1.3" />
+            <!-- Tube 4 (bottom) -->
+            <rect x="372" y="250" width="308" height="22" rx="4" fill="#0a2448" stroke="#38bdf8" stroke-width="1.3" />
+            <!-- Superconducting accelerator coil rings along all 4 tubes -->
+            <g stroke="#7dd3fc" stroke-width="1.3" opacity="0.85" id="linacRings"></g>
+            <!-- Central structural spine truss -->
+            <line x1="372" y1="210" x2="680" y2="210" stroke="#5c7fa8" stroke-width="2" />
+          </g>
+
+          <!-- 06: Multi-Axis Magnetic Vectoring Nozzles (±50° / 100° cone) -->
+          <g class="subsys" data-id="6">
+            <polygon points="680,148 708,142 708,176 680,170" fill="#13315c" stroke="#7dd3fc" stroke-width="1.3" />
+            <polygon points="680,180 708,174 708,208 680,202" fill="#13315c" stroke="#7dd3fc" stroke-width="1.3" />
+            <polygon points="680,218 708,212 708,246 680,240" fill="#13315c" stroke="#7dd3fc" stroke-width="1.3" />
+            <polygon points="680,250 708,244 708,278 680,272" fill="#13315c" stroke="#7dd3fc" stroke-width="1.3" />
+          </g>
+
+          <!-- LAYER: Active Mode Plumes & Vectoring Cones -->
+          <g id="layerVectors">
+            <!-- ±50° vector cone guides -->
+            <line x1="708" y1="159" x2="758" y2="114" stroke="#fbbf24" stroke-dasharray="3 3" stroke-width="1" opacity="0.7" />
+            <line x1="708" y1="261" x2="758" y2="306" stroke="#fbbf24" stroke-dasharray="3 3" stroke-width="1" opacity="0.7" />
+            <text x="716" y="112" fill="#fbbf24" font-family="var(--mono)" font-size="9">±50° VECTOR</text>
+            <!-- Ion Plumes (shown in ion/warp modes) -->
+            <g id="ionPlumes" class="anim-plume">
+              <polygon points="708,150 780,144 780,174 708,168" fill="url(#ionPlume)" />
+              <polygon points="708,182 780,176 780,206 708,200" fill="url(#ionPlume)" />
+              <polygon points="708,220 780,214 780,244 708,238" fill="url(#ionPlume)" />
+              <polygon points="708,252 780,246 780,276 708,270" fill="url(#ionPlume)" />
+            </g>
+            <!-- Cold-Gas RCS Puffs (highlighted in docking mode) -->
+            <g id="rcsPuffs" opacity="0.35">
+              <polygon points="89,144 79,118 99,118" fill="rgba(251,191,36,0.55)" />
+              <polygon points="89,276 79,302 99,302" fill="rgba(251,191,36,0.55)" />
+              <polygon points="66,210 38,200 38,220" fill="rgba(251,191,36,0.55)" />
+            </g>
+          </g>
+
+          <!-- VIEW 2: AFT CROSS-SECTION (SECTION A-A) -->
+          <g transform="translate(948, 210)">
+            <circle cx="0" cy="0" r="118" fill="rgba(56,189,248,0.05)" stroke="#38bdf8" stroke-dasharray="6 4" stroke-width="1.3" />
+            <circle cx="0" cy="0" r="92" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 2" />
+            <circle cx="0" cy="0" r="76" fill="#081a34" stroke="#38bdf8" stroke-width="1.3" />
+            <!-- Structural cross truss -->
+            <line x1="-76" y1="0" x2="76" y2="0" stroke="#2c4e82" stroke-width="2" />
+            <line x1="0" y1="-76" x2="0" y2="76" stroke="#2c4e82" stroke-width="2" />
+            <!-- Central core conduit -->
+            <circle cx="0" cy="0" r="18" fill="#102b52" stroke="#7dd3fc" stroke-width="1.4" />
+            <!-- 4 Quad Ion Accelerator Tubes -->
+            <g fill="#0c2a54" stroke="#38bdf8" stroke-width="2">
+              <circle cx="-38" cy="-38" r="22" />
+              <circle cx="38" cy="-38" r="22" />
+              <circle cx="-38" cy="38" r="22" />
+              <circle cx="38" cy="38" r="22" />
+            </g>
+            <g fill="#7dd3fc" opacity="0.65">
+              <circle cx="-38" cy="-38" r="9" />
+              <circle cx="38" cy="-38" r="9" />
+              <circle cx="-38" cy="38" r="9" />
+              <circle cx="38" cy="38" r="9" />
+            </g>
+            <text x="0" y="142" text-anchor="middle" fill="#8cb2db" font-family="var(--mono)" font-size="10">QUAD 2 km ION TUBES + OUTER WAVEGUIDE RING</text>
+          </g>
+
+          <!-- DIMENSION LINES & CALLOUT NUMBERS -->
+          <g id="layerDims">
+            <!-- Overall Length Dimension -->
+            <line x1="66" y1="368" x2="708" y2="368" stroke="#38bdf8" stroke-width="1.1" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+            <line x1="66" y1="274" x2="66" y2="376" stroke="#1b3b6b" stroke-width="1" />
+            <line x1="372" y1="286" x2="372" y2="358" stroke="#1b3b6b" stroke-width="1" />
+            <line x1="708" y1="282" x2="708" y2="376" stroke="#1b3b6b" stroke-width="1" />
+            <rect x="305" y="358" width="160" height="18" fill="#051124" />
+            <text x="385" y="371" text-anchor="middle" fill="#7dd3fc" font-family="var(--mono)" font-size="10.5" font-weight="700">LOA ≈ 2,820 m (2.82 km)</text>
+
+            <!-- Sub-dimensions -->
+            <line x1="66" y1="344" x2="372" y2="344" stroke="#5c7fa8" stroke-width="1" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+            <text x="219" y="339" text-anchor="middle" fill="#8cb2db" font-family="var(--mono)" font-size="9.5">HAB + CORE (~820 m)</text>
+            <line x1="372" y1="344" x2="708" y2="344" stroke="#5c7fa8" stroke-width="1" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+            <text x="540" y="339" text-anchor="middle" fill="#8cb2db" font-family="var(--mono)" font-size="9.5">4× LINEAR ION ACCELERATORS (2,000 m)</text>
+
+            <!-- Interactive Callout Badges -->
+            <g class="callout-node" data-id="1" tabindex="0" role="button" aria-label="Callout 01 Fore Habitat and RCS">
+              <line x1="95" y1="146" x2="95" y2="62" stroke="#38bdf8" stroke-width="1" />
+              <circle cx="95" cy="54" r="12" fill="#081a34" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="95" y="58" text-anchor="middle" fill="#38bdf8" font-family="var(--mono)" font-size="10" font-weight="700">01</text>
+            </g>
+            <g class="callout-node" data-id="2" tabindex="0" role="button" aria-label="Callout 02 Consumable Storage">
+              <line x1="170" y1="272" x2="170" y2="318" stroke="#38bdf8" stroke-width="1" />
+              <circle cx="170" cy="318" r="12" fill="#081a34" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="170" y="322" text-anchor="middle" fill="#38bdf8" font-family="var(--mono)" font-size="10" font-weight="700">02</text>
+            </g>
+            <g class="callout-node" data-id="3" tabindex="0" role="button" aria-label="Callout 03 Conjoined Antimatter Core">
+              <line x1="279" y1="152" x2="279" y2="62" stroke="#38bdf8" stroke-width="1" />
+              <circle cx="279" cy="54" r="12" fill="#081a34" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="279" y="58" text-anchor="middle" fill="#38bdf8" font-family="var(--mono)" font-size="10" font-weight="700">03</text>
+            </g>
+            <g class="callout-node" data-id="5" tabindex="0" role="button" aria-label="Callout 05 Superconducting Waveguide Lattice">
+              <line x1="346" y1="286" x2="346" y2="318" stroke="#a78bfa" stroke-width="1" />
+              <circle cx="346" cy="318" r="12" fill="#081a34" stroke="#a78bfa" stroke-width="1.5" />
+              <text x="346" y="322" text-anchor="middle" fill="#c4b5fd" font-family="var(--mono)" font-size="10" font-weight="700">05</text>
+            </g>
+            <g class="callout-node" data-id="4" tabindex="0" role="button" aria-label="Callout 04 Quad 2km Ion Accelerators">
+              <line x1="526" y1="148" x2="526" y2="62" stroke="#38bdf8" stroke-width="1" />
+              <circle cx="526" cy="54" r="12" fill="#081a34" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="526" y="58" text-anchor="middle" fill="#38bdf8" font-family="var(--mono)" font-size="10" font-weight="700">04</text>
+            </g>
+            <g class="callout-node" data-id="6" tabindex="0" role="button" aria-label="Callout 06 Magnetic Vectoring Nozzles">
+              <line x1="696" y1="278" x2="696" y2="318" stroke="#fbbf24" stroke-width="1" />
+              <circle cx="696" cy="318" r="12" fill="#081a34" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="696" y="322" text-anchor="middle" fill="#fbbf24" font-family="var(--mono)" font-size="10" font-weight="700">06</text>
+            </g>
+          </g>
+
+          <!-- VIEW 3: PROTOTYPE TESTBED INSET (BOTTOM PANEL) -->
+          <g transform="translate(22, 412)">
+            <rect x="0" y="0" width="1076" height="236" rx="6" fill="rgba(8,26,52,0.75)" stroke="#1b3b6b" stroke-width="1.2" />
+            <text x="16" y="24" fill="#8cb2db" font-family="var(--mono)" font-size="11" font-weight="700">VIEW 3: PROTOTYPE TESTBED INSET (PROBE-SCALE · SINGLE LINEAR ION TUBE · 0.10c WARP · LAUNCHES #1 &amp; #2)</text>
+
+            <!-- Mini Prototype schematic -->
+            <g class="subsys" data-id="7" transform="translate(70, 120)">
+              <ellipse cx="145" cy="0" rx="165" ry="52" fill="rgba(56,189,248,0.05)" stroke="#38bdf8" stroke-dasharray="5 3" stroke-width="1.1" />
+              <!-- Probe nose & compact core -->
+              <path d="M 38 -20 C 18 -14, 18 14, 38 20 L 82 20 L 82 -20 Z" fill="#0c2345" stroke="#7dd3fc" stroke-width="1.4" />
+              <circle cx="62" cy="0" r="12" fill="url(#coreGlow)" stroke="#e0f2fe" stroke-width="1.2" />
+              <!-- Mini waveguide cage -->
+              <rect x="34" y="-26" width="54" height="52" rx="8" fill="url(#latticePat)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3 2" />
+              <!-- Single Ion Acceleration Tube -->
+              <rect x="82" y="-9" width="180" height="18" rx="3" fill="#0a2448" stroke="#38bdf8" stroke-width="1.3" />
+              <g stroke="#7dd3fc" stroke-width="1.1" id="protoRings"></g>
+              <!-- Single nozzle -->
+              <polygon points="262,-9 282,-14 282,14 262,9" fill="#13315c" stroke="#7dd3fc" stroke-width="1.2" />
+              <polygon points="282,-7 325,-11 325,11 282,7" fill="url(#ionPlume)" opacity="0.7" />
+              <text x="145" y="72" text-anchor="middle" fill="#8cb2db" font-family="var(--mono)" font-size="10">UNCREWED PROBE-SCALE HULL · SINGLE ION TUBE · BUILT Y-1 M1 → Y1 M1</text>
+            </g>
+
+            <!-- Comparison Spec Summary inside Inset -->
+            <g transform="translate(475, 48)" font-family="var(--mono)" font-size="11">
+              <rect x="0" y="0" width="580" height="168" rx="5" fill="rgba(5,17,36,0.8)" stroke="#1b3b6b" />
+              <text x="16" y="24" fill="#38bdf8" font-weight="700">CLASS COMPARISON: PROTOTYPE vs. ASCENDANCY</text>
+              <line x1="16" y1="33" x2="564" y2="33" stroke="#1b3b6b" />
+              <text x="16" y="54" fill="#8cb2db">HULL SCALE</text>
+              <text x="165" y="54" fill="#e6f1ff">Probe-scale uncrewed testbed</text>
+              <text x="385" y="54" fill="#34d399">~2.82 km crewed cruiser (5 decks)</text>
+
+              <text x="16" y="78" fill="#8cb2db">ION PROPULSION</text>
+              <text x="165" y="78" fill="#e6f1ff">1× linear ion acceleration tube</text>
+              <text x="385" y="78" fill="#34d399">4× 2 km tubes, ±50° vector nozzles</text>
+
+              <text x="16" y="102" fill="#8cb2db">WARP CRUISE</text>
+              <text x="165" y="102" fill="#e6f1ff">0.10c (~83 min/AU)</text>
+              <text x="385" y="102" fill="#34d399">0.23c (~36 min/AU, γ ≈ 1.028)</text>
+
+              <text x="16" y="126" fill="#8cb2db">BUILD / REFIT</text>
+              <text x="165" y="126" fill="#e6f1ff">1.0 Earth yr (Y-1 → Y1)</text>
+              <text x="385" y="126" fill="#34d399">1.0 Earth yr / 2-month refit</text>
+
+              <text x="16" y="150" fill="#8cb2db">FLEET ROLE</text>
+              <text x="165" y="150" fill="#e6f1ff">Launches #1–#2; design validation</text>
+              <text x="385" y="150" fill="#34d399">2 Earth + 3 Mars (36 missions)</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ref-art" id="refArtBox">
+        <img src="assets/ussc_ascendancy.jpg?v=927a3fe1" alt="USSC Ascendancy reference cutaway illustration" />
+      </div>
+
+      <div class="table-card">
+        <h2>2 km Superconducting Linear Ion Accelerator — Relativistic Exhaust Table</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Linac Gradient (over 2,000 m)</th>
+              <th>Beam Energy / Charge</th>
+              <th>Protons (H⁺)</th>
+              <th>Argon (Ar⁺)</th>
+              <th>Xenon (Xe⁺)</th>
+              <th>Operational Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1 MV/m (conservative)</td>
+              <td class="mono">2 GeV</td>
+              <td class="mono">0.95c</td>
+              <td class="mono">0.31c</td>
+              <td class="mono" style="color:var(--cyan);font-weight:700">0.18c</td>
+              <td>Nominal Ascendancy orbital maneuvering (~30 GW/kN beam power)</td>
+            </tr>
+            <tr>
+              <td class="mono">10 MV/m (near-term SRF)</td>
+              <td class="mono">20 GeV</td>
+              <td class="mono">0.999c</td>
+              <td class="mono">0.76c</td>
+              <td class="mono">0.51c</td>
+              <td>High-Isp deep-well insertion; strict standoff from spaceports</td>
+            </tr>
+            <tr>
+              <td class="mono">35 MV/m (modern SRF)</td>
+              <td class="mono">70 GeV</td>
+              <td class="mono">0.9999c</td>
+              <td class="mono">0.94c</td>
+              <td class="mono">0.77c</td>
+              <td>Maximum rated relativistic plume (weapon-grade exhaust hazard)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="card">
+        <h2>Subsystem Inspector</h2>
+        <div id="inspectorBody"></div>
+      </div>
+
+      <div class="card">
+        <h2>Select Subsystem</h2>
+        <div class="subsys-menu" id="subsysMenu"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUBSYSTEMS = [
+  {
+    id: "1",
+    name: "5-Deck Habitat & Forward Cold-Gas RCS",
+    tag: "FORE HULL",
+    specs: [
+      ["Crew Decks", "5 pressurized decks under 1g directional internal gravity"],
+      ["Docking RCS", "Vented cold-gas (N₂ / heated steam) thrusters on nose & dorsal/ventral pods"],
+      ["Why Cold-Gas", "Instant, safe for Lagrange spaceport docking without firing relativistic ion beams near the station"],
+      ["Attitude Hold", "Paired with control-moment gyroscopes for zero-propellant pointing"]
+    ]
+  },
+  {
+    id: "2",
+    name: "Consumable Storage Spheres",
+    tag: "LOGISTICS BAY",
+    specs: [
+      ["Contents", "Water, oxygen, cold-gas RCS reserves, and ion propellant precursors (Xe / Ar)"],
+      ["Endurance", "Supports 2–5 month human orbital (HO) and human landing (HL) loiters"],
+      ["Resupply", "Replenished during 2-month Earth/Mars Lagrange spaceport refits"]
+    ]
+  },
+  {
+    id: "3",
+    name: "Conjoined Antimatter / Energy Core",
+    tag: "POWER PLANT",
+    specs: [
+      ["Architecture", "Two conjoined spherical reaction chambers wrapped in heavy toroidal containment collars"],
+      ["Fuel Source", "Synthesized at Earth's Lagrange double-ring hadronic collider and ferried to Mars"],
+      ["Output Role", "Powers both the superconducting warp waveguide lattice and multi-GW ion accelerator tubes"]
+    ]
+  },
+  {
+    id: "4",
+    name: "Quad 2 km Linear Ion Accelerator Tubes",
+    tag: "SUBLIGHT DRIVE",
+    specs: [
+      ["Geometry", "4 parallel 2,000 m tubes lined with superconducting magnetic accelerator rings"],
+      ["Exhaust Speed", "~0.18c–0.25c nominal (Xenon @ 1–2 MV/m); up to >0.77c at 35 MV/m"],
+      ["Role", "Sets initial heading/seed vector for the warp bubble and handles planetary orbital insertion"],
+      ["Safety Rule", "Never fired toward spaceports or colonies — relativistic exhaust acts as a beam weapon"]
+    ]
+  },
+  {
+    id: "5",
+    name: "Superconducting Waveguide Lattice",
+    tag: "WARP METRIC SHELL",
+    specs: [
+      ["Structure", "Outer superconducting tubular lattice surrounding core and forward hull"],
+      ["Medium", "Circulates an engineered exotic-matter mixture that boosts gravitational coupling"],
+      ["Metric Effect", "Shapes asymmetric spacetime contraction ahead / expansion behind for 0.23c cruise with 1g flat interior"],
+      ["Refit Driver", "Lattice reconditioning and exotic-medium replenishment drive the 2-month turnaround"]
+    ]
+  },
+  {
+    id: "6",
+    name: "±50° Magnetic Vectoring Nozzles",
+    tag: "THRUST CONTROL",
+    specs: [
+      ["Deflection", "100° total cone (±50° from centerline) via folded magnetic nozzle fields"],
+      ["Control Axes", "Pitch, yaw, and differential pinwheel roll across the four aft nozzles"],
+      ["Pairing", "Works with forward cold-gas RCS for pure rotation-in-place and lateral strafing"]
+    ]
+  },
+  {
+    id: "7",
+    name: "Prototype Testbed (0.10c)",
+    tag: "PREDECESSOR",
+    specs: [
+      ["Scale", "Probe-scale uncrewed hull with a single linear ion acceleration tube"],
+      ["Build & Flights", "Built Y-1 M1 → Y1 M1; flew Launch #1 (Mars → Jupiter O-1) and Launch #2 (Earth → Mars)"],
+      ["Legacy", "Launch #1 telemetry finalized the Ascendancy-class waveguide and quad-tube architecture"]
+    ]
+  }
+];
+
+const MODES = {
+  warp: {
+    activeDrive: "WARP BUBBLE (0.23c)",
+    internalG: "1.0 g (flat metric)",
+    timeDilation: "2.8% slower (γ = 1.028)",
+    transitPluto: "~23.8 hr one-way",
+    engagement: "Safe standoff (>Lagrange)",
+    bubbleOn: true, ionOn: false, rcsOn: false
+  },
+  ion: {
+    activeDrive: "QUAD 2 km ION (±50°)",
+    internalG: "1.0 g + milligee thrust",
+    timeDilation: "Negligible (<0.01%)",
+    transitPluto: "Orbital ops only",
+    engagement: "Clear of spaceport",
+    bubbleOn: false, ionOn: true, rcsOn: false
+  },
+  dock: {
+    activeDrive: "COLD-GAS RCS + CMGs",
+    internalG: "1.0 g / station match",
+    timeDilation: "0%",
+    transitPluto: "Station-keeping",
+    engagement: "Zero-RPM hub docking",
+    bubbleOn: false, ionOn: false, rcsOn: true
+  }
+};
+
+let currentMode = "warp";
+let selectedId = "5";
+
+// Populate superconducting coil rings on SVG tubes
+(function drawRings() {
+  const g = document.getElementById("linacRings");
+  const ys = [148, 180, 218, 250];
+  for (let x = 384; x <= 672; x += 14) {
+    ys.forEach(y => {
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", x); l.setAttribute("y1", y + 1);
+      l.setAttribute("x2", x); l.setAttribute("y2", y + 21);
+      g.appendChild(l);
+    });
+  }
+  const pg = document.getElementById("protoRings");
+  for (let x = 92; x <= 254; x += 12) {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", x); l.setAttribute("y1", -8);
+    l.setAttribute("x2", x); l.setAttribute("y2", 8);
+    pg.appendChild(l);
+  }
+})();
+
+function renderMenu() {
+  const menu = document.getElementById("subsysMenu");
+  if (!menu.children.length) {
+    SUBSYSTEMS.forEach(s => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "subsys-btn";
+      btn.dataset.id = s.id;
+      btn.innerHTML = `<span class="num-badge">0${s.id}</span><span>${s.name}</span>`;
+      btn.addEventListener("click", () => selectSubsys(s.id));
+      menu.appendChild(btn);
+    });
+  }
+  menu.querySelectorAll(".subsys-btn").forEach(btn => {
+    const active = btn.dataset.id === selectedId;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function renderInspector() {
+  const s = SUBSYSTEMS.find(x => x.id === selectedId) || SUBSYSTEMS[0];
+  document.getElementById("inspectorBody").innerHTML = `
+    <div style="margin-bottom:8px">
+      <span class="num-badge">0${s.id} · ${s.tag}</span>
+      <div style="font-weight:700;font-size:14px;margin-top:4px;color:#fff">${s.name}</div>
+    </div>
+    <div class="spec-list">
+      ${s.specs.map(([k, v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join("")}
+    </div>`;
+}
+
+function renderHighlights() {
+  document.querySelectorAll(".subsys").forEach(el => {
+    el.classList.toggle("highlight", el.dataset.id === selectedId);
+  });
+  document.querySelectorAll(".callout-node").forEach(el => {
+    el.classList.toggle("selected", el.dataset.id === selectedId);
+  });
+}
+
+function renderTelemetry() {
+  const m = MODES[currentMode];
+  document.getElementById("telemetryBar").innerHTML = `
+    <div class="tel-card"><div class="k">Active Propulsion</div><div class="v" style="color:var(--cyan)">${m.activeDrive}</div></div>
+    <div class="tel-card"><div class="k">Interior Gravity</div><div class="v">${m.internalG}</div></div>
+    <div class="tel-card"><div class="k">Time Dilation</div><div class="v">${m.timeDilation}</div></div>
+    <div class="tel-card"><div class="k">Range / Transit</div><div class="v">${m.transitPluto}</div></div>
+    <div class="tel-card"><div class="k">Engagement Zone</div><div class="v" style="color:var(--emerald)">${m.engagement}</div></div>`;
+
+  const bubbleChk = document.getElementById("chkBubble").checked;
+  const vecChk = document.getElementById("chkVectors").checked;
+  document.getElementById("layerBubble").style.display = (bubbleChk && m.bubbleOn) ? "inline" : "none";
+  document.getElementById("ionPlumes").style.display = (vecChk && m.ionOn) ? "inline" : "none";
+  document.getElementById("rcsPuffs").setAttribute("opacity", (vecChk && m.rcsOn) ? "0.95" : "0.18");
+}
+
+function selectSubsys(id) {
+  selectedId = id;
+  renderMenu();
+  renderInspector();
+  renderHighlights();
+}
+
+// Wire mode buttons
+document.querySelectorAll("#modeBtns .btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#modeBtns .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    renderTelemetry();
+  });
+});
+
+// Wire layer checkboxes
+document.getElementById("chkBubble").addEventListener("change", renderTelemetry);
+document.getElementById("chkLattice").addEventListener("change", e => {
+  document.getElementById("layerLattice").style.display = e.target.checked ? "inline" : "none";
+});
+document.getElementById("chkVectors").addEventListener("change", e => {
+  document.getElementById("layerVectors").style.display = e.target.checked ? "inline" : "none";
+  renderTelemetry();
+});
+document.getElementById("chkDims").addEventListener("change", e => {
+  document.getElementById("layerDims").style.display = e.target.checked ? "inline" : "none";
+});
+document.getElementById("chkArt").addEventListener("change", e => {
+  document.getElementById("refArtBox").classList.toggle("show", e.target.checked);
+});
+
+// Wire SVG click & keyboard
+document.querySelectorAll(".subsys, .callout-node").forEach(el => {
+  const act = () => selectSubsys(el.dataset.id);
+  el.addEventListener("click", act);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+});
+
+renderMenu();
+renderInspector();
+renderHighlights();
+renderTelemetry();
+</script>
+</body>
+</html>

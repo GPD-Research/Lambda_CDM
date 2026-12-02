@@ -492,9 +492,57 @@
     border: 1px solid var(--border-hi);
     box-shadow: 0 20px 60px rgba(0,0,0,0.85);
   }
+  .topnav {
+    background: rgba(7, 11, 20, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(6px);
+  }
+  .topnav .brand {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .topnav nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topnav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel);
+  }
+  .topnav a:hover { color: #fff; border-color: var(--cyan); }
+  .topnav a.active {
+    color: #fff;
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.15);
+    font-weight: 600;
+  }
 </style>
 </head>
 <body>
+<div class="topnav">
+  <div class="brand">The Ganymede Nexus · Technical Appendix</div>
+  <nav>
+    <a href="warp_fleet_timeline.html" class="active">Fleet Timeline</a>
+    <a href="blueprint_ascendancy_cruiser.html">Ascendancy Cruiser Blueprint</a>
+    <a href="blueprint_spaceport_accelerator.html">Spaceport Accelerator Blueprint</a>
+    <a href="outline/The_Ganymede_Nexus_Master_Outline_Technical_Appendix.pdf">Master Outline (PDF)</a>
+  </nav>
+</div>
 <div class="wrap">
   <header>
     <div>

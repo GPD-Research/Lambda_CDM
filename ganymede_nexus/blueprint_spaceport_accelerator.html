@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blueprint — Lagrange Spaceport &amp; Ring Accelerator (The Ganymede Nexus)</title>
+<style>
+  :root {
+    --bp-bg: #051124;
+    --bp-grid: rgba(56, 189, 248, 0.07);
+    --bp-grid-hi: rgba(56, 189, 248, 0.16);
+    --panel: #081a34;
+    --panel-2: #0c2345;
+    --border: #1b3b6b;
+    --border-hi: #38bdf8;
+    --text: #e6f1ff;
+    --muted: #8cb2db;
+    --dim: #5c7fa8;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.16);
+    --amber: #fbbf24;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --rose: #fb7185;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(var(--bp-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px),
+      linear-gradient(var(--bp-grid-hi) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid-hi) 1px, transparent 1px);
+    background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  }
+  .topnav {
+    background: rgba(5, 17, 36, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(6px);
+  }
+  .topnav .brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .topnav nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topnav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel);
+  }
+  .topnav a:hover { color: #fff; border-color: var(--cyan); }
+  .topnav a.active {
+    color: #fff;
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+    font-weight: 600;
+  }
+
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 16px 20px 44px;
+  }
+  .title-block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    border: 1px solid var(--border-hi);
+    background: rgba(8, 26, 52, 0.9);
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f4faff;
+  }
+  .title-block .sub { margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .stamp {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cyan);
+    text-align: right;
+    border-left: 1px solid var(--border);
+    padding-left: 14px;
+  }
+  .stamp div { line-height: 1.5; }
+
+  .toolbar {
+    margin-top: 12px;
+    background: rgba(8, 26, 52, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .grp-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: var(--mono);
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: #fff;
+    font-weight: 700;
+  }
+  .btn.warn.active {
+    background: rgba(251, 113, 133, 0.18);
+    border-color: var(--rose);
+    color: #ffe4e6;
+  }
+  label.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  label.chk input { accent-color: var(--cyan); }
+
+  .telemetry {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .tel-card {
+    background: rgba(8, 26, 52, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 11px;
+  }
+  .tel-card .k {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--dim);
+  }
+  .tel-card .v {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .main-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 1060px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .sheet {
+    background: rgba(5, 18, 38, 0.95);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+  }
+  svg#stationSvg {
+    display: block;
+    width: 100%;
+    min-width: 860px;
+    height: auto;
+  }
+  .callout-node { cursor: pointer; }
+  .callout-node:hover circle, .callout-node.selected circle { fill: #38bdf8; stroke: #fff; }
+  .callout-node:hover text, .callout-node.selected text { fill: #051124; }
+  .subsys { cursor: pointer; transition: opacity 0.15s ease; }
+  .subsys.highlight { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.95)); }
+
+  .side-panel { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: rgba(8, 26, 52, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .spec-list {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 5px 8px;
+    font-size: 12px;
+  }
+  .spec-list .k { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .spec-list .v { color: var(--text); }
+  .subsys-menu { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .subsys-btn {
+    text-align: left;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .subsys-btn:hover { border-color: var(--cyan); }
+  .subsys-btn.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    font-weight: 600;
+  }
+  .num-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--cyan);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .table-card {
+    margin-top: 12px;
+    background: rgba(8, 26, 52, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+  .table-card h2 {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: var(--mono); }
+
+  /* Smooth SVG rotation animations */
+  @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinCCW { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  .rot-cw { transform-origin: 360px 330px; animation: spinCW 28s linear infinite; }
+  .rot-ccw { transform-origin: 360px 330px; animation: spinCCW 28s linear infinite; }
+  .rot-cw-fast { transform-origin: 360px 330px; animation: spinCW 7s linear infinite; }
+  .rot-ccw-fast { transform-origin: 360px 330px; animation: spinCCW 7s linear infinite; }
+  .paused * { animation-play-state: paused !important; }
+</style>
+</head>
+<body>
+<div class="topnav">
+  <div class="brand">The Ganymede Nexus · Technical Appendix</div>
+  <nav>
+    <a href="warp_fleet_timeline.html">Fleet Timeline</a>
+    <a href="blueprint_ascendancy_cruiser.html">Ascendancy Cruiser Blueprint</a>
+    <a href="blueprint_spaceport_accelerator.html" class="active">Spaceport Accelerator Blueprint</a>
+    <a href="outline/The_Ganymede_Nexus_Master_Outline_Technical_Appendix.pdf">Master Outline (PDF)</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div class="title-block">
+    <div>
+      <h1>DWG-02 · Lagrange Spaceport &amp; Double-Ring Hadronic Accelerator</h1>
+      <div class="sub">Rotating Habitation Ring · Counter-Rotating Zero-RPM Docking Hub · Outer Continuous Fuel Collider · Compact Nuclear Core &amp; Emergency Solar</div>
+    </div>
+    <div class="stamp">
+      <div>SITING: EARTH/MARS LAGRANGE</div>
+      <div>GRAVITY: SPIN HAB + COUNTER-ROT HUB</div>
+      <div>FUEL: DOUBLE-RING HADRONIC COLLIDER</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="grp" id="phaseBtns">
+      <span class="grp-label">Ops Phase</span>
+      <button class="btn active" data-phase="dock">1. Approach &amp; Dock (0 RPM Hub)</button>
+      <button class="btn" data-phase="standoff">2. Undock &amp; Stand-Off Park</button>
+      <button class="btn" data-phase="transfer">3. Spin-Up &amp; Crew Transfer</button>
+      <button class="btn warn" data-phase="emergency">Emergency: Solar-Only Power</button>
+    </div>
+    <div class="grp">
+      <label class="chk"><input type="checkbox" id="chkAnim" checked /> Animate Rotation &amp; Beams</label>
+      <label class="chk"><input type="checkbox" id="chkDims" checked /> Callouts &amp; Labels</label>
+    </div>
+  </div>
+
+  <div class="telemetry" id="telemetryBar"></div>
+
+  <div class="main-grid">
+    <div>
+      <div class="sheet" id="sheetBox">
+        <svg id="stationSvg" viewBox="0 0 1120 670" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#fbbf24" />
+            </marker>
+          </defs>
+
+          <!-- Outer blueprint border -->
+          <rect x="8" y="8" width="1104" height="654" fill="none" stroke="#1b3b6b" stroke-width="1.4" />
+          <text x="22" y="28" fill="#8cb2db" font-family="var(--mono)" font-size="11" font-weight="700">VIEW 1: AXIAL PLAN VIEW — CONCENTRIC RINGS, COLLIDER &amp; STAND-OFF MOORING</text>
+          <text x="720" y="28" fill="#8cb2db" font-family="var(--mono)" font-size="11" font-weight="700">VIEW 2: RADIAL CROSS-SECTION B–B</text>
+
+          <!-- Crosshair axes centered at (360, 330) -->
+          <line x1="60" y1="330" x2="660" y2="330" stroke="rgba(56,189,248,0.2)" stroke-dasharray="8 5 2 5" />
+          <line x1="360" y1="50" x2="360" y2="620" stroke="rgba(56,189,248,0.2)" stroke-dasharray="8 5 2 5" />
+
+          <!-- 06: Emergency Solar Wings (fixed non-rotating outer bus, top/bottom) -->
+          <g class="subsys" data-id="6" id="solarWings">
+            <!-- Top solar wing -->
+            <rect x="330" y="42" width="60" height="22" fill="#0d2b52" stroke="#fbbf24" stroke-width="1.3" />
+            <line x1="345" y1="42" x2="345" y2="64" stroke="#fbbf24" stroke-width="0.7" opacity="0.7" />
+            <line x1="360" y1="42" x2="360" y2="64" stroke="#fbbf24" stroke-width="0.7" opacity="0.7" />
+            <line x1="375" y1="42" x2="375" y2="64" stroke="#fbbf24" stroke-width="0.7" opacity="0.7" />
+            <line x1="360" y1="64" x2="360" y2="86" stroke="#fbbf24" stroke-width="2" />
+            <!-- Bottom solar wing -->
+            <rect x="330" y="596" width="60" height="22" fill="#0d2b52" stroke="#fbbf24" stroke-width="1.3" />
+            <line x1="345" y1="596" x2="345" y2="618" stroke="#fbbf24" stroke-width="0.7" opacity="0.7" />
+            <line x1="360" y1="596" x2="360" y2="618" stroke="#fbbf24" stroke-width="0.7" opacity="0.7" />
+            <line x1="375" y1="596" x2="375" y2="618" stroke="#fbbf24" stroke-width="0.7" opacity="0.7" />
+            <line x1="360" y1="574" x2="360" y2="596" stroke="#fbbf24" stroke-width="2" />
+          </g>
+
+          <!-- 01: OUTER DOUBLE-RING HADRONIC COLLIDER (R = 240 & 226) -->
+          <g class="subsys" data-id="1" id="colliderGroup">
+            <!-- Outer collider housing -->
+            <circle cx="360" cy="330" r="244" fill="none" stroke="#a78bfa" stroke-width="18" opacity="0.22" />
+            <circle cx="360" cy="330" r="252" fill="none" stroke="#a78bfa" stroke-width="1.5" />
+            <circle cx="360" cy="330" r="236" fill="none" stroke="#a78bfa" stroke-width="1.5" />
+            <!-- Counter-rotating Beam 1 (CW) -->
+            <circle id="beamCW" cx="360" cy="330" r="247" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="14 26" class="rot-cw-fast" />
+            <!-- Counter-rotating Beam 2 (CCW) -->
+            <circle id="beamCCW" cx="360" cy="330" r="241" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="14 26" class="rot-ccw-fast" />
+            <!-- 4 Collision / Magnetic Penning-Trap Fuel Collection Stations around ring -->
+            <rect x="348" y="76" width="24" height="20" rx="3" fill="#2e1a4a" stroke="#c4b5fd" stroke-width="1.3" />
+            <rect x="348" y="564" width="24" height="20" rx="3" fill="#2e1a4a" stroke="#c4b5fd" stroke-width="1.3" />
+            <rect x="106" y="318" width="20" height="24" rx="3" fill="#2e1a4a" stroke="#c4b5fd" stroke-width="1.3" />
+            <rect x="594" y="318" width="20" height="24" rx="3" fill="#2e1a4a" stroke="#c4b5fd" stroke-width="1.3" />
+          </g>
+
+          <!-- 02: MAIN ROTATING HABITATION RING (Virtual Gravity, R = 188..214) -->
+          <g class="subsys rot-cw" data-id="2" id="habRingGroup">
+            <circle cx="360" cy="330" r="201" fill="none" stroke="#0f3460" stroke-width="28" />
+            <circle cx="360" cy="330" r="215" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+            <circle cx="360" cy="330" r="187" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+            <!-- Radial transfer spokes connecting outer hab ring to inner ring collar -->
+            <g stroke="#38bdf8" stroke-width="6" opacity="0.85">
+              <line x1="360" y1="143" x2="360" y2="224" />
+              <line x1="360" y1="436" x2="360" y2="517" />
+              <line x1="173" y1="330" x2="254" y2="330" />
+              <line x1="466" y1="330" x2="547" y2="330" />
+            </g>
+            <!-- Habitation bulkhead ticks so rotation is clearly visible -->
+            <g stroke="#7dd3fc" stroke-width="1.4" id="habTicks"></g>
+            <!-- 05: Compact Nuclear Reactor Core mounted on hab/collider power bus -->
+            <g class="subsys" data-id="5">
+              <rect x="148" y="216" width="28" height="28" rx="4" fill="#1b3b2f" stroke="#34d399" stroke-width="1.6" />
+              <circle cx="162" cy="230" r="6" fill="#34d399" id="reactorGlow" />
+            </g>
+          </g>
+
+          <!-- 03: COUNTER-ROTATING INNER RING (R = 92..112) -->
+          <g class="subsys rot-ccw" data-id="3" id="innerRingGroup">
+            <circle cx="360" cy="330" r="102" fill="none" stroke="#163b5c" stroke-width="18" />
+            <circle cx="360" cy="330" r="111" fill="none" stroke="#34d399" stroke-width="1.6" />
+            <circle cx="360" cy="330" r="93" fill="none" stroke="#34d399" stroke-width="1.6" />
+            <!-- Inner spokes to central docking hub -->
+            <g stroke="#34d399" stroke-width="4.5" opacity="0.85">
+              <line x1="360" y1="237" x2="360" y2="286" />
+              <line x1="360" y1="374" x2="360" y2="423" />
+              <line x1="267" y1="330" x2="316" y2="330" />
+              <line x1="404" y1="330" x2="453" y2="330" />
+            </g>
+            <!-- Alignment airlock markers on inner ring -->
+            <circle cx="360" cy="228" r="5" fill="#34d399" />
+            <circle cx="360" cy="432" r="5" fill="#34d399" />
+            <circle cx="258" cy="330" r="5" fill="#34d399" />
+            <circle cx="462" cy="330" r="5" fill="#34d399" />
+          </g>
+
+          <!-- 04: CENTRAL DOCKING HUB (Zero-RPM during docking; spins up with inner ring for transfer) -->
+          <g class="subsys" data-id="4" id="dockHub">
+            <circle cx="360" cy="330" r="44" fill="#091f3d" stroke="#7dd3fc" stroke-width="2" />
+            <circle cx="360" cy="330" r="24" fill="#0d2c54" stroke="#38bdf8" stroke-dasharray="4 3" stroke-width="1.4" />
+            <text x="360" y="327" text-anchor="middle" fill="#e0f2fe" font-family="var(--mono)" font-size="9.5" font-weight="700">DOCK</text>
+            <text x="360" y="339" text-anchor="middle" fill="#34d399" font-family="var(--mono)" font-size="8.5" id="hubRpmLabel">0 RPM</text>
+          </g>
+
+          <!-- Stand-off mooring zone ring -->
+          <g id="standoffZone" pointer-events="none">
+            <circle cx="630" cy="140" r="36" fill="rgba(251,191,36,0.06)" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.2" />
+            <text x="630" y="188" text-anchor="middle" fill="#fbbf24" font-family="var(--mono)" font-size="9">STAND-OFF PARKING</text>
+            <text x="630" y="200" text-anchor="middle" fill="#8cb2db" font-family="var(--mono)" font-size="8.5">(UNCONNECTED)</text>
+          </g>
+
+          <!-- 07: ASCENDANCY CRUISER (Docked at hub vs. Detached Stand-Off Parking) -->
+          <g class="subsys" data-id="7" id="cruiserIcon" transform="translate(360, 330)">
+            <!-- Mini stylized Ascendancy silhouette -->
+            <rect x="-10" y="-10" width="20" height="20" rx="5" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.6" />
+            <line x1="0" y1="10" x2="0" y2="36" stroke="#fbbf24" stroke-width="2.5" />
+            <text x="16" y="4" fill="#fbbf24" font-family="var(--mono)" font-size="9.5" font-weight="700" id="cruiserStatusTxt">CRUISER DOCKED</text>
+          </g>
+
+          <!-- VIEW 2: RADIAL CROSS-SECTION B-B (RIGHT PANEL) -->
+          <g transform="translate(715, 52)">
+            <rect x="0" y="0" width="382" height="295" rx="6" fill="rgba(8,26,52,0.78)" stroke="#1b3b6b" stroke-width="1.2" />
+            <text x="14" y="22" fill="#8cb2db" font-family="var(--mono)" font-size="10.5" font-weight="700">RADIAL STACK (CENTERLINE → OUTER COLLIDER)</text>
+
+            <!-- Centerline -->
+            <line x1="191" y1="38" x2="191" y2="270" stroke="rgba(56,189,248,0.35)" stroke-dasharray="6 4" />
+            <text x="191" y="284" text-anchor="middle" fill="#5c7fa8" font-family="var(--mono)" font-size="9">SPIN AXIS</text>
+
+            <!-- Outer Double-Ring Collider (left & right cross-sections) -->
+            <rect x="18" y="130" width="26" height="44" rx="4" fill="#2e1a4a" stroke="#a78bfa" stroke-width="1.5" />
+            <circle cx="31" cy="143" r="5" fill="#38bdf8" />
+            <circle cx="31" cy="161" r="5" fill="#f472b6" />
+            <rect x="338" y="130" width="26" height="44" rx="4" fill="#2e1a4a" stroke="#a78bfa" stroke-width="1.5" />
+            <circle cx="351" cy="143" r="5" fill="#38bdf8" />
+            <circle cx="351" cy="161" r="5" fill="#f472b6" />
+
+            <!-- Habitation Ring cross-sections -->
+            <rect x="48" y="122" width="38" height="60" rx="5" fill="#0f3460" stroke="#38bdf8" stroke-width="1.6" />
+            <rect x="296" y="122" width="38" height="60" rx="5" fill="#0f3460" stroke="#38bdf8" stroke-width="1.6" />
+
+            <!-- Spokes -->
+            <rect x="86" y="146" width="44" height="12" fill="#13315c" stroke="#38bdf8" stroke-width="1.2" />
+            <rect x="252" y="146" width="44" height="12" fill="#13315c" stroke="#38bdf8" stroke-width="1.2" />
+
+            <!-- Counter-Rotating Inner Ring + Clutch Bearing -->
+            <rect x="130" y="134" width="22" height="36" rx="3" fill="#143a4d" stroke="#34d399" stroke-width="1.5" />
+            <rect x="230" y="134" width="22" height="36" rx="3" fill="#143a4d" stroke="#34d399" stroke-width="1.5" />
+
+            <!-- Central Docking Hub & Axial Docking Collar -->
+            <rect x="152" y="124" width="78" height="56" rx="6" fill="#091f3d" stroke="#7dd3fc" stroke-width="1.6" />
+            <rect x="174" y="88" width="34" height="36" rx="3" fill="#0c2a54" stroke="#fbbf24" stroke-width="1.4" />
+            <text x="191" y="109" text-anchor="middle" fill="#fbbf24" font-family="var(--mono)" font-size="8.5">PORT</text>
+            <text x="191" y="156" text-anchor="middle" fill="#e0f2fe" font-family="var(--mono)" font-size="9">HUB</text>
+
+            <!-- Section labels -->
+            <text x="31" y="196" text-anchor="middle" fill="#c4b5fd" font-family="var(--mono)" font-size="8.5">COLLIDER</text>
+            <text x="67" y="208" text-anchor="middle" fill="#7dd3fc" font-family="var(--mono)" font-size="8.5">HAB RING</text>
+            <text x="141" y="194" text-anchor="middle" fill="#6ee7b7" font-family="var(--mono)" font-size="8.5">INNER</text>
+            <text x="351" y="196" text-anchor="middle" fill="#c4b5fd" font-family="var(--mono)" font-size="8.5">COLLIDER</text>
+            <text x="315" y="208" text-anchor="middle" fill="#7dd3fc" font-family="var(--mono)" font-size="8.5">HAB RING</text>
+            <text x="241" y="194" text-anchor="middle" fill="#6ee7b7" font-family="var(--mono)" font-size="8.5">INNER</text>
+
+            <!-- Approach arrow into axial docking port -->
+            <line x1="191" y1="48" x2="191" y2="82" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrAmber)" />
+            <text x="200" y="66" fill="#fbbf24" font-family="var(--mono)" font-size="8.5">SHIP APPROACH (0 RPM)</text>
+          </g>
+
+          <!-- VIEW 3: POWER ARCHITECTURE & SEQUENCE PANEL (BOTTOM RIGHT) -->
+          <g transform="translate(715, 362)">
+            <rect x="0" y="0" width="382" height="284" rx="6" fill="rgba(8,26,52,0.78)" stroke="#1b3b6b" stroke-width="1.2" />
+            <text x="14" y="22" fill="#8cb2db" font-family="var(--mono)" font-size="10.5" font-weight="700">POWER BUS &amp; TRANSFER SEQUENCE</text>
+
+            <!-- Primary Nuclear Bus -->
+            <rect x="14" y="38" width="354" height="62" rx="5" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="1.2" id="boxNuclear" />
+            <text x="24" y="56" fill="#34d399" font-family="var(--mono)" font-size="10" font-weight="700">PRIMARY: COMPACT NUCLEAR REACTOR CORE</text>
+            <text x="24" y="73" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">• Continuous Double-Ring Hadronic Collider (Fuel Synthesis)</text>
+            <text x="24" y="88" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">• Magnetic Fuel Traps · Spin Drive · Full Station Load</text>
+
+            <!-- Emergency Solar Bus -->
+            <rect x="14" y="110" width="354" height="62" rx="5" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="1.2" id="boxSolar" />
+            <text x="24" y="128" fill="#fbbf24" font-family="var(--mono)" font-size="10" font-weight="700">EMERGENCY BACKUP: SOLAR ARRAYS ONLY</text>
+            <text x="24" y="145" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">• Collider &amp; Reactor Core: SHUT DOWN (insufficient power)</text>
+            <text x="24" y="160" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">• Sustains: Life Support, Docking Clamps, Lighting, Computers</text>
+
+            <!-- 3-Step Transfer Sequence -->
+            <rect x="14" y="182" width="354" height="88" rx="5" fill="rgba(56,189,248,0.07)" stroke="#1b3b6b" />
+            <text x="24" y="200" fill="#38bdf8" font-family="var(--mono)" font-size="10" font-weight="700">DOCKING &amp; CREW TRANSFER PROTOCOL</text>
+            <text x="24" y="218" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">1. Inner ring counter-rotates → Hub stationary (0 RPM) → Dock</text>
+            <text x="24" y="236" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">2. Unload → Cruiser detaches &amp; parks at stand-off mooring</text>
+            <text x="24" y="254" fill="#e6f1ff" font-family="var(--mono)" font-size="9.5">3. Inner ring spins up to match outer ring → Crew transfer</text>
+          </g>
+
+          <!-- CALLOUT BADGES -->
+          <g id="layerDims">
+            <g class="callout-node" data-id="1" tabindex="0" role="button" aria-label="Callout 01 Outer Double-Ring Hadronic Collider">
+              <line x1="168" y1="158" x2="104" y2="96" stroke="#a78bfa" stroke-width="1.1" />
+              <circle cx="96" cy="88" r="12" fill="#081a34" stroke="#a78bfa" stroke-width="1.5" />
+              <text x="96" y="92" text-anchor="middle" fill="#c4b5fd" font-family="var(--mono)" font-size="10" font-weight="700">01</text>
+            </g>
+            <g class="callout-node" data-id="2" tabindex="0" role="button" aria-label="Callout 02 Rotating Habitation Ring">
+              <line x1="172" y1="436" x2="96" y2="500" stroke="#38bdf8" stroke-width="1.1" />
+              <circle cx="88" cy="508" r="12" fill="#081a34" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="88" y="512" text-anchor="middle" fill="#38bdf8" font-family="var(--mono)" font-size="10" font-weight="700">02</text>
+            </g>
+            <g class="callout-node" data-id="3" tabindex="0" role="button" aria-label="Callout 03 Counter-Rotating Inner Ring">
+              <line x1="286" y1="404" x2="210" y2="574" stroke="#34d399" stroke-width="1.1" />
+              <circle cx="204" cy="586" r="12" fill="#081a34" stroke="#34d399" stroke-width="1.5" />
+              <text x="204" y="590" text-anchor="middle" fill="#6ee7b7" font-family="var(--mono)" font-size="10" font-weight="700">03</text>
+            </g>
+            <g class="callout-node" data-id="4" tabindex="0" role="button" aria-label="Callout 04 Central Docking Hub">
+              <line x1="398" y1="358" x2="544" y2="546" stroke="#7dd3fc" stroke-width="1.1" />
+              <circle cx="552" cy="556" r="12" fill="#081a34" stroke="#7dd3fc" stroke-width="1.5" />
+              <text x="552" y="560" text-anchor="middle" fill="#7dd3fc" font-family="var(--mono)" font-size="10" font-weight="700">04</text>
+            </g>
+            <g class="callout-node" data-id="5" tabindex="0" role="button" aria-label="Callout 05 Compact Nuclear Reactor Facility">
+              <line x1="148" y1="230" x2="72" y2="230" stroke="#34d399" stroke-width="1.1" />
+              <circle cx="60" cy="230" r="12" fill="#081a34" stroke="#34d399" stroke-width="1.5" />
+              <text x="60" y="234" text-anchor="middle" fill="#34d399" font-family="var(--mono)" font-size="10" font-weight="700">05</text>
+            </g>
+            <g class="callout-node" data-id="6" tabindex="0" role="button" aria-label="Callout 06 Emergency Solar Arrays">
+              <line x1="392" y1="53" x2="462" y2="53" stroke="#fbbf24" stroke-width="1.1" />
+              <circle cx="474" cy="53" r="12" fill="#081a34" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="474" y="57" text-anchor="middle" fill="#fbbf24" font-family="var(--mono)" font-size="10" font-weight="700">06</text>
+            </g>
+            <g class="callout-node" data-id="7" tabindex="0" role="button" aria-label="Callout 07 Stand-Off Cruiser Parking">
+              <line x1="630" y1="104" x2="630" y2="72" stroke="#fbbf24" stroke-width="1.1" />
+              <circle cx="630" cy="60" r="12" fill="#081a34" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="630" y="64" text-anchor="middle" fill="#fbbf24" font-family="var(--mono)" font-size="10" font-weight="700">07</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="table-card">
+        <h2>Earth vs. Mars Lagrange Spaceport Logistics Summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Facility</th>
+              <th>Primary Fuel Production</th>
+              <th>Fleet Hosted</th>
+              <th>Power Architecture</th>
+              <th>Operational Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Earth Lagrange Spaceport</b></td>
+              <td class="mono" style="color:var(--violet)">Full Double-Ring Hadronic Collider</td>
+              <td class="mono">2 Ascendancy (USSC Ascendancy, Earth-2)</td>
+              <td>Compact Nuclear Core + Emergency Solar</td>
+              <td>Continuous exotic-matter &amp; antimatter synthesis; ships fuel cells to Mars on resupply runs</td>
+            </tr>
+            <tr>
+              <td><b>Mars Lagrange Spaceport</b></td>
+              <td class="mono" style="color:var(--muted)">Fuel-cell storage &amp; refit (Earth-supplied)</td>
+              <td class="mono">3 Ascendancy (Mars-1, Mars-2, Mars-3)</td>
+              <td>Compact Nuclear Core + Emergency Solar</td>
+              <td>Outer-solar-system staging hub, 2-month ship refits, personnel exchange &amp; sample lab support</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="card">
+        <h2>Subsystem Inspector</h2>
+        <div id="inspectorBody"></div>
+      </div>
+
+      <div class="card">
+        <h2>Select Subsystem</h2>
+        <div class="subsys-menu" id="subsysMenu"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUBSYSTEMS = [
+  {
+    id: "1",
+    name: "Outer Double-Ring Hadronic Collider",
+    tag: "FUEL SYNTHESIS",
+    specs: [
+      ["Geometry", "Dual counter-rotating superconducting beam pipes built continuously around the outer perimeter"],
+      ["Operation", "Runs continuously under nuclear power to synthesize antimatter & exotic-matter fuel from hadronic beams"],
+      ["Harvesting", "Four equidistant collision/target nodes with decelerator arcs and magnetic Penning-trap fuel cells"],
+      ["Emergency Rule", "Shuts down immediately on loss of compact nuclear core (solar arrays cannot drive the collider)"]
+    ]
+  },
+  {
+    id: "2",
+    name: "Rotating Habitation Ring",
+    tag: "VIRTUAL GRAVITY",
+    specs: [
+      ["Function", "Rotates continuously to provide cheap spin-induced virtual gravity for crew and refit technicians"],
+      ["Layout", "Quarters, command decks, refit control rooms, and shielded magnetic fuel-cell transfer vaults"],
+      ["Connection", "Linked to the inner transfer ring via pressurized radial structural spokes"]
+    ]
+  },
+  {
+    id: "3",
+    name: "Counter-Rotating Inner Ring",
+    tag: "DE-SPIN MECHANISM",
+    specs: [
+      ["Docking Mode", "Spoke-connected inner ring counter-rotates opposite the main ring, holding the central dock stationary (0 RPM)"],
+      ["Transfer Mode", "After ship undocks to stand-off parking, inner ring spins up to match the outer habitation ring's RPM"],
+      ["Benefit", "Zero-rotation docking for 2.8 km cruisers without sacrificing continuous spin gravity in the main complex"]
+    ]
+  },
+  {
+    id: "4",
+    name: "Central Docking Hub",
+    tag: "ZERO-RPM PORT",
+    specs: [
+      ["Alignment", "Positioned on the spin axis; stationary relative to approaching Ascendancy-class cruisers"],
+      ["Approach Rule", "Cruisers maneuver exclusively on cold-gas RCS (never relativistic ion tubes) inside approach corridor"],
+      ["Transfer", "Airlocks couple to inner spokes once inner ring spins up to match outer ring"]
+    ]
+  },
+  {
+    id: "5",
+    name: "Compact Nuclear Reactor Facility",
+    tag: "PRIMARY POWER",
+    specs: [
+      ["Role", "Supplies continuous multi-GW power for the outer double-ring collider, magnetic traps, and station spin"],
+      ["Redundancy", "Hardened containment; if scrammed, station drops cleanly onto emergency solar bus"]
+    ]
+  },
+  {
+    id: "6",
+    name: "Emergency Solar Arrays",
+    tag: "BACKUP POWER",
+    specs: [
+      ["Capacity", "Far too weak to operate the outer hadronic collider or restart the nuclear core"],
+      ["Protected Loads", "Sustains life support, docking mechanisms, interior lighting, and station computers"]
+    ]
+  },
+  {
+    id: "7",
+    name: "Stand-Off Cruiser Parking Zone",
+    tag: "FREE-FLYING MOORING",
+    specs: [
+      ["Procedure", "Once docked and unloaded, the cruiser detaches and stations nearby (not physically connected)"],
+      ["Why Stand-Off", "Clears the hub so the inner ring can spin up to match the outer ring for safe passenger transfer"]
+    ]
+  }
+];
+
+const PHASES = {
+  dock: {
+    outerSpin: "CW (Nominal 1g)",
+    innerSpin: "CCW (Counter-Rotating)",
+    hubRpm: "0 RPM (Stationary)",
+    cruiserState: "DOCKED AT HUB",
+    colliderPower: "ONLINE (Nuclear Core)",
+    colliderColor: "var(--violet)",
+    innerClass: "subsys rot-ccw",
+    cruiserTx: "translate(360, 330)",
+    cruiserLabel: "CRUISER DOCKED",
+    hubLabel: "0 RPM",
+    colliderOn: true,
+    nuclearOn: true
+  },
+  standoff: {
+    outerSpin: "CW (Nominal 1g)",
+    innerSpin: "CCW → Braking",
+    hubRpm: "0 RPM (Clear)",
+    cruiserState: "STAND-OFF PARKED",
+    colliderPower: "ONLINE (Nuclear Core)",
+    colliderColor: "var(--violet)",
+    innerClass: "subsys",
+    cruiserTx: "translate(630, 140)",
+    cruiserLabel: "STAND-OFF",
+    hubLabel: "CLEAR",
+    colliderOn: true,
+    nuclearOn: true
+  },
+  transfer: {
+    outerSpin: "CW (Nominal 1g)",
+    innerSpin: "CW (Matched to Outer)",
+    hubRpm: "LOCKED TO HAB RING",
+    cruiserState: "STAND-OFF PARKED",
+    colliderPower: "ONLINE (Nuclear Core)",
+    colliderColor: "var(--violet)",
+    innerClass: "subsys rot-cw",
+    cruiserTx: "translate(630, 140)",
+    cruiserLabel: "STAND-OFF",
+    hubLabel: "SYNCED",
+    colliderOn: true,
+    nuclearOn: true
+  },
+  emergency: {
+    outerSpin: "CW (Coasting)",
+    innerSpin: "CCW (Dock Ready)",
+    hubRpm: "0 RPM (Solar Bus)",
+    cruiserState: "DOCKED / LIFE-SUPPORT",
+    colliderPower: "OFFLINE (Solar Only)",
+    colliderColor: "var(--rose)",
+    innerClass: "subsys rot-ccw",
+    cruiserTx: "translate(360, 330)",
+    cruiserLabel: "EMERG. DOCK",
+    hubLabel: "SOLAR",
+    colliderOn: false,
+    nuclearOn: false
+  }
+};
+
+let currentPhase = "dock";
+let selectedId = "1";
+
+// Draw bulkhead ticks around Habitation Ring (R=201)
+(function drawHabTicks() {
+  const g = document.getElementById("habTicks");
+  for (let deg = 0; deg < 360; deg += 15) {
+    const rad = deg * Math.PI / 180;
+    const x1 = 360 + 188 * Math.cos(rad);
+    const y1 = 330 + 188 * Math.sin(rad);
+    const x2 = 360 + 214 * Math.cos(rad);
+    const y2 = 330 + 214 * Math.sin(rad);
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", x1); l.setAttribute("y1", y1);
+    l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    g.appendChild(l);
+  }
+})();
+
+function renderMenu() {
+  const menu = document.getElementById("subsysMenu");
+  if (!menu.children.length) {
+    SUBSYSTEMS.forEach(s => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "subsys-btn";
+      btn.dataset.id = s.id;
+      btn.innerHTML = `<span class="num-badge">0${s.id}</span><span>${s.name}</span>`;
+      btn.addEventListener("click", () => selectSubsys(s.id));
+      menu.appendChild(btn);
+    });
+  }
+  menu.querySelectorAll(".subsys-btn").forEach(btn => {
+    const active = btn.dataset.id === selectedId;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function renderInspector() {
+  const s = SUBSYSTEMS.find(x => x.id === selectedId) || SUBSYSTEMS[0];
+  document.getElementById("inspectorBody").innerHTML = `
+    <div style="margin-bottom:8px">
+      <span class="num-badge">0${s.id} · ${s.tag}</span>
+      <div style="font-weight:700;font-size:14px;margin-top:4px;color:#fff">${s.name}</div>
+    </div>
+    <div class="spec-list">
+      ${s.specs.map(([k, v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join("")}
+    </div>`;
+}
+
+function renderHighlights() {
+  document.querySelectorAll(".subsys").forEach(el => {
+    el.classList.toggle("highlight", el.dataset.id === selectedId);
+  });
+  document.querySelectorAll(".callout-node").forEach(el => {
+    el.classList.toggle("selected", el.dataset.id === selectedId);
+  });
+}
+
+function renderPhase() {
+  const p = PHASES[currentPhase];
+  document.getElementById("telemetryBar").innerHTML = `
+    <div class="tel-card"><div class="k">Outer Hab Ring</div><div class="v">${p.outerSpin}</div></div>
+    <div class="tel-card"><div class="k">Inner Transfer Ring</div><div class="v" style="color:var(--emerald)">${p.innerSpin}</div></div>
+    <div class="tel-card"><div class="k">Central Dock Hub</div><div class="v" style="color:var(--cyan)">${p.hubRpm}</div></div>
+    <div class="tel-card"><div class="k">Cruiser Status</div><div class="v" style="color:var(--amber)">${p.cruiserState}</div></div>
+    <div class="tel-card"><div class="k">Outer Collider</div><div class="v" style="color:${p.colliderColor}">${p.colliderPower}</div></div>`;
+
+  const innerRing = document.getElementById("innerRingGroup");
+  innerRing.setAttribute("class", p.innerClass + (selectedId === "3" ? " highlight" : ""));
+  document.getElementById("cruiserIcon").setAttribute("transform", p.cruiserTx);
+  document.getElementById("cruiserStatusTxt").textContent = p.cruiserLabel;
+  document.getElementById("hubRpmLabel").textContent = p.hubLabel;
+
+  document.getElementById("beamCW").style.display = p.colliderOn ? "inline" : "none";
+  document.getElementById("beamCCW").style.display = p.colliderOn ? "inline" : "none";
+  document.getElementById("reactorGlow").setAttribute("fill", p.nuclearOn ? "#34d399" : "#fb7185");
+  document.getElementById("boxNuclear").setAttribute("opacity", p.nuclearOn ? "1" : "0.35");
+  document.getElementById("boxSolar").setAttribute("stroke-width", p.nuclearOn ? "1.2" : "2.4");
+}
+
+function selectSubsys(id) {
+  selectedId = id;
+  renderMenu();
+  renderInspector();
+  renderHighlights();
+}
+
+document.querySelectorAll("#phaseBtns .btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#phaseBtns .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentPhase = btn.dataset.phase;
+    renderPhase();
+  });
+});
+
+document.getElementById("chkAnim").addEventListener("change", e => {
+  document.getElementById("sheetBox").classList.toggle("paused", !e.target.checked);
+});
+document.getElementById("chkDims").addEventListener("change", e => {
+  document.getElementById("layerDims").style.display = e.target.checked ? "inline" : "none";
+});
+
+document.querySelectorAll(".subsys, .callout-node").forEach(el => {
+  const act = e => { e.stopPropagation(); selectSubsys(el.dataset.id); };
+  el.addEventListener("click", act);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } });
+});
+
+renderMenu();
+renderInspector();
+renderHighlights();
+renderPhase();
+</script>
+</body>
+</html>
