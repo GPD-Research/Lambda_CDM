@@ -151,21 +151,24 @@ function destAz(seq, dest) {
 const WAKES = MISSIONS.map(m => {
   const t0 = m.startM / 12.0;
   const t1 = m.endM / 12.0;
-  const dt = Math.max(0.005, (m.rtHours / 2.0) / 8766.0);
+  const dur = Math.max(0, t1 - t0);
+  const dt = Math.min((m.rtHours / 2.0) / 8766.0, dur * 0.45);
+  const tArr = t0 + dt;
+  const tDep = Math.max(tArr, t1 - dt);
   const p0 = posBody(m.origin, t0);
   if (m.dest === "Earth" || m.dest === "Mars") {
-    const pArr = posBody(m.dest, t0 + dt);
-    const pDep = posBody(m.dest, Math.max(t0 + dt, t1 - dt));
+    const pArr = posBody(m.dest, tArr);
+    const pDep = posBody(m.dest, tDep);
     const pRet = posBody(m.origin, t1);
-    return { kind: "em", t0, t1, m, segs: [[p0, pArr], [pDep, pRet]] };
+    return { kind: "em", t0, tArr, tDep, t1, m, segs: [[p0, pArr], [pDep, pRet]] };
   } else {
     const r = DEST_R[m.dest] || 3.3;
     const az = destAz(m.seq, m.dest);
-    const pOut = [t0 + dt, r * Math.cos(az), r * Math.sin(az)];
+    const pOut = [tArr, r * Math.cos(az), r * Math.sin(az)];
     const az2 = az + (m.loiterM >= 1.0 ? 0.18 : 0.04);
-    const pLoitEnd = [Math.max(t0 + dt, t1 - dt), r * Math.cos(az2), r * Math.sin(az2)];
+    const pLoitEnd = [tDep, r * Math.cos(az2), r * Math.sin(az2)];
     const pRet = posBody(m.origin, t1);
-    return { kind: m.dest === "Ganymede" ? "ganymede" : "outer", t0, t1, m, pOut, segs: [[p0, pOut], [pLoitEnd, pRet]] };
+    return { kind: m.dest === "Ganymede" ? "ganymede" : "outer", t0, tArr, tDep, t1, m, pOut, segs: [[p0, pOut], [pLoitEnd, pRet]] };
   }
 });
 
