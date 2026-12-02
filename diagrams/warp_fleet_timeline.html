@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>USSC Ascendancy — Solar System Warp Fleet Timeline</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0d1424;
+    --panel-2: #121c31;
+    --border: #1e2d4d;
+    --border-hi: #2e4878;
+    --text: #e6eefc;
+    --muted: #8ea3c7;
+    --dim: #5c7094;
+    --cyan: #38bdf8;
+    --blue: #60a5fa;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --slate-bar: #334155;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 15% -10%, #101e3a 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px 20px 42px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f4f8ff;
+  }
+  .subtitle {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    display: flex;
+    flex-direction: column;
+    min-width: 92px;
+  }
+  .kpi b {
+    font-size: 16px;
+    font-family: var(--font-mono);
+    color: #fff;
+  }
+  .kpi span {
+    font-size: 10.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Ship profile collapsible card */
+  details.ship-card {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  details.ship-card summary {
+    cursor: pointer;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: #dbeafe;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    list-style: none;
+  }
+  details.ship-card summary::-webkit-details-marker { display: none; }
+  details.ship-card summary .hint {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12px;
+  }
+  .ship-card-body {
+    display: grid;
+    grid-template-columns: minmax(280px, 520px) 1fr;
+    gap: 16px;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .ship-card-body { grid-template-columns: 1fr; }
+  }
+  .ship-img-wrap {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-hi);
+    cursor: zoom-in;
+    background: #02050b;
+  }
+  .ship-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ship-img-badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(7, 11, 20, 0.82);
+    border: 1px solid var(--border-hi);
+    color: var(--cyan);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .spec-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .spec-box h3 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+  }
+  .spec-box ul {
+    margin: 0;
+    padding-left: 16px;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .spec-box li { margin-bottom: 3px; }
+
+  /* Controls bar */
+  .controls {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ctrl-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .pill:hover { border-color: var(--border-hi); color: var(--text); }
+  .pill.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--cyan);
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+  select {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  label.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  label.chk input { accent-color: var(--cyan); }
+
+  /* Scrubber bar */
+  .scrubber {
+    margin-top: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  @media (max-width: 780px) {
+    .scrubber { grid-template-columns: 1fr; }
+  }
+  .scrub-time {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cyan);
+    min-width: 96px;
+  }
+  .scrubber input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+  .scrub-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .scrub-status b { color: var(--text); font-family: var(--font-mono); }
+
+  /* Chart panel */
+  .chart-panel {
+    margin-top: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 12px 10px;
+    overflow-x: auto;
+    position: relative;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 6px 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 12px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .swatch.diamond {
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    border-radius: 1.5px;
+  }
+  svg#timeline {
+    display: block;
+    width: 100%;
+    min-width: 980px;
+    height: auto;
+  }
+  .mission-el { cursor: pointer; transition: opacity 0.15s ease; }
+  .mission-el.dimmed { opacity: 0.16; }
+  .mission-el.selected { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.95)); }
+
+  /* Inspector + Solar System strip */
+  .lower-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 980px) {
+    .lower-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .inspector-empty {
+    color: var(--dim);
+    font-style: italic;
+    padding: 8px 0;
+  }
+  .kv-list {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 5px 10px;
+    font-size: 12.5px;
+  }
+  .kv-list .k { color: var(--muted); }
+  .kv-list .v { color: var(--text); font-family: var(--font-mono); }
+  .kv-list .v.sans { font-family: var(--font-sans); }
+
+  /* Bodies matrix */
+  .bodies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 7px;
+  }
+  .body-chip {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .body-chip:hover { border-color: var(--border-hi); }
+  .body-chip.active {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.14);
+  }
+  .body-chip.unvisited { opacity: 0.35; }
+  .body-name {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+  }
+  .body-au { font-size: 10.5px; color: var(--dim); font-family: var(--font-mono); }
+  .badges {
+    margin-top: 5px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .b-tag {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .b-O { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+  .b-HO { background: rgba(167,139,250,0.18); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.4); }
+  .b-HL { background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4); }
+  .b-RES { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); }
+  .b-RET { background: rgba(251,113,133,0.18); color: #fda4af; border: 1px solid rgba(251,113,133,0.4); }
+
+  /* Manifest Table */
+  .table-panel {
+    margin-top: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .table-head {
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-head h2 {
+    margin: 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+  }
+  .table-scroll {
+    max-height: 420px;
+    overflow: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #0b1222;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  tbody td {
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(30, 45, 77, 0.55);
+  }
+  tbody tr { cursor: pointer; transition: background 0.1s ease; }
+  tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+  tbody tr.selected { background: rgba(56, 189, 248, 0.18); }
+  .mono { font-family: var(--font-mono); }
+
+  /* Floating tooltip */
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    background: rgba(9, 15, 29, 0.96);
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    padding: 8px 11px;
+    max-width: 310px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    font-size: 12px;
+    display: none;
+  }
+  #tooltip .t-title { font-weight: 700; color: #f8fafc; margin-bottom: 3px; }
+  #tooltip .t-sub { color: var(--cyan); font-family: var(--font-mono); font-size: 11.5px; margin-bottom: 4px; }
+  #tooltip .t-meta { color: var(--muted); font-size: 11.5px; }
+
+  /* Lightbox modal */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 14, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  #lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    border: 1px solid var(--border-hi);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>USSC Ascendancy — Solar System Warp Fleet Timeline</h1>
+      <div class="subtitle">
+        Earth &amp; Mars Fleets · 0.10c Prototype / 0.23c Ascendancy Class · Instantaneous Warp Acceleration · 1g Internal Gravity · 1 Earth yr Build · 2-Month Refit
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>6</b><span>Ships Built</span></div>
+      <div class="kpi"><b>38</b><span>Round Trips</span></div>
+      <div class="kpi"><b style="color:var(--cyan)">10</b><span>Orbital (O)</span></div>
+      <div class="kpi"><b style="color:var(--violet)">7</b><span>Human Orb (HO)</span></div>
+      <div class="kpi"><b style="color:var(--emerald)">7</b><span>Human Land (HL)</span></div>
+      <div class="kpi"><b style="color:var(--amber)">14</b><span>Earth↔Mars</span></div>
+    </div>
+  </header>
+
+  <details class="ship-card" open>
+    <summary>
+      <span>Ship Class Profile — USSC Ascendancy &amp; Prototype Testbed</span>
+      <span class="hint">Click header to collapse · Click image to enlarge</span>
+    </summary>
+    <div class="ship-card-body">
+      <div class="ship-img-wrap" id="shipImgBtn" title="Click to enlarge">
+        <img src="assets/ussc_ascendancy.jpg?v=927a3fe1" alt="USSC Ascendancy cutaway diagram" />
+        <span class="ship-img-badge">Click to enlarge</span>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <h3>Ascendancy Class (5 Hulls)</h3>
+          <ul>
+            <li><b>Cruise speed:</b> 0.23c relative to departure (~36 min/AU; ~2 hr Earth–Mars, ~2 days Mars–Pluto round-trip)</li>
+            <li><b>Propulsion:</b> Warp bubble field + quad linear magnetic ion accelerator tubes</li>
+            <li><b>Internal environment:</b> 1g directional gravity, instantaneous acceleration</li>
+            <li><b>Logistics:</b> 1.0 Earth year build (Earth shipyards), 2-month post-mission refit</li>
+            <li><b>Fleets:</b> Earth (USSC Ascendancy, Earth-2) &amp; Mars (Mars-1, Mars-2, Mars-3 delivered on runs #8, #9, #22)</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h3>Prototype Testbed (1 Hull)</h3>
+          <ul>
+            <li><b>Design:</b> Similar warp-bubble architecture scaled down to probe size with a <b>single linear ion acceleration tube</b></li>
+            <li><b>Cruise speed:</b> 0.10c relative to departure (~83 min/AU)</li>
+            <li><b>Build window:</b> Y-1 M1 → Y1 M1 (1.0 Earth year)</li>
+            <li><b>Missions:</b> Launch #1 (Mars → Jupiter, Jupiter O-1) informs Ascendancy-class design; Launch #2 (Earth → Mars) flies mid-construction of USSC Ascendancy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <div class="controls">
+    <div class="ctrl-group" id="fleetFilters">
+      <span class="ctrl-label">Fleet</span>
+      <button class="pill active" data-fleet="ALL">All</button>
+      <button class="pill" data-fleet="Prototype">Prototype</button>
+      <button class="pill" data-fleet="Earth">Earth Fleet</button>
+      <button class="pill" data-fleet="Mars">Mars Fleet</button>
+    </div>
+    <div class="ctrl-group" id="typeFilters">
+      <span class="ctrl-label">Mission</span>
+      <button class="pill active" data-type="ALL">All</button>
+      <button class="pill" data-type="O">Orbital Probe (O)</button>
+      <button class="pill" data-type="HO">Human Orbital (HO)</button>
+      <button class="pill" data-type="HL">Human Landing (HL)</button>
+      <button class="pill" data-type="RESUPPLY">Resupply / Delivery</button>
+      <button class="pill" data-type="RETURN">Sample / Personnel</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Destination</span>
+      <select id="destSelect"><option value="ALL">All Destinations</option></select>
+    </div>
+    <div class="ctrl-group">
+      <label class="chk"><input type="checkbox" id="chkRefit" checked /> 2-mo Refits</label>
+      <label class="chk"><input type="checkbox" id="chkDelivery" checked /> Mars Deliveries</label>
+      <label class="chk"><input type="checkbox" id="chkOpsOnly" /> Zoom Ops (Y1–Y5)</label>
+    </div>
+  </div>
+
+  <div class="scrubber">
+    <div class="scrub-time" id="scrubTime">Y4 M12.0</div>
+    <input type="range" id="timeSlider" min="-24" max="52" step="0.1" value="48" />
+    <div class="scrub-status" id="scrubStatus"></div>
+  </div>
+
+  <div class="chart-panel">
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:repeating-linear-gradient(45deg,#3b4f7a,#3b4f7a 4px,#1e2c4a 4px,#1e2c4a 8px);border:1px solid #64748b"></span> 1-Yr Build Phase</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--violet)"></span> Human Orbital (HO)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--emerald)"></span> Human Landing (HL)</span>
+      <span class="leg-item"><span class="swatch diamond" style="background:var(--cyan)"></span> Orbital Probe (O)</span>
+      <span class="leg-item"><span class="swatch diamond" style="background:var(--amber)"></span> Resupply / Ship Delivery</span>
+      <span class="leg-item"><span class="swatch diamond" style="background:var(--rose)"></span> Sample / Personnel</span>
+      <span class="leg-item"><span class="swatch" style="background:rgba(148,163,184,0.22);border:1px dashed #64748b"></span> 2-mo Refit</span>
+    </div>
+    <svg id="timeline" viewBox="0 0 1380 430" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="lower-grid">
+    <div class="card">
+      <h2>
+        <span>Mission / Ship Inspector</span>
+        <button class="pill" id="btnClearSel" style="display:none;font-size:11px;padding:2px 7px">Clear</button>
+      </h2>
+      <div id="inspector">
+        <div class="inspector-empty">Click any mission bar, probe marker, build phase, or table row to inspect its exact timing and transit physics.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>
+        <span>Solar System Exploration Coverage (click body to filter)</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:400" id="visitedCount"></span>
+      </h2>
+      <div class="bodies-grid" id="bodiesGrid"></div>
+    </div>
+  </div>
+
+  <div class="table-panel">
+    <div class="table-head">
+      <h2>Launch Manifest (<span id="rowCount">38</span> missions shown)</h2>
+      <span style="font-size:11.5px;color:var(--muted)">Click any row to highlight on timeline</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Seq</th>
+            <th>Ref</th>
+            <th>Launch</th>
+            <th>Return</th>
+            <th>Refit Ready</th>
+            <th>Ship</th>
+            <th>Route</th>
+            <th>Loiter</th>
+            <th>RT Transit</th>
+            <th>Mission / Payload</th>
+          </tr>
+        </thead>
+        <tbody id="manifestBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+<div id="lightbox"><img src="assets/ussc_ascendancy.jpg?v=927a3fe1" alt="USSC Ascendancy full view" /></div>
+
+<script>
+const DATA = {
+  "ships": [
+    {
+      "id": "Prototype",
+      "fleet": "Prototype",
+      "role": "Testbed (0.10c)",
+      "speedC": 0.1,
+      "buildStart": -12.0,
+      "buildEnd": 0.0,
+      "deliveredOnSeq": null,
+      "note": "Probe-scale testbed with a single linear ion acceleration tube (0.10c); built Y-1 M1 \u2192 Y1 M1; Launch #1 informs Ascendancy class"
+    },
+    {
+      "id": "USSC Ascendancy",
+      "fleet": "Earth",
+      "role": "Earth-1 (0.23c)",
+      "speedC": 0.23,
+      "buildStart": 0.0,
+      "buildEnd": 12.0,
+      "deliveredOnSeq": null,
+      "note": "Lead ship of class; starts after Launch #1; delivers Mars-1, Mars-2, Mars-3"
+    },
+    {
+      "id": "Earth-2",
+      "fleet": "Earth",
+      "role": "Earth-2 (0.23c)",
+      "speedC": 0.23,
+      "buildStart": 6.0,
+      "buildEnd": 18.0,
+      "deliveredOnSeq": null,
+      "note": "Second Earth hull; starts mid-Year 1 after Prototype Launch #2"
+    },
+    {
+      "id": "Mars-1",
+      "fleet": "Mars",
+      "role": "Mars-1 (0.23c)",
+      "speedC": 0.23,
+      "buildStart": 2.041,
+      "buildEnd": 14.041,
+      "deliveredOnSeq": 4,
+      "note": "Earth-built; delivered on #8 by USSC Ascendancy"
+    },
+    {
+      "id": "Mars-2",
+      "fleet": "Mars",
+      "role": "Mars-2 (0.23c)",
+      "speedC": 0.23,
+      "buildStart": 4.578,
+      "buildEnd": 16.578,
+      "deliveredOnSeq": 7,
+      "note": "Earth-built; delivered on #9 by USSC Ascendancy"
+    },
+    {
+      "id": "Mars-3",
+      "fleet": "Mars",
+      "role": "Mars-3 (0.23c)",
+      "speedC": 0.23,
+      "buildStart": 14.201,
+      "buildEnd": 26.201,
+      "deliveredOnSeq": 16,
+      "note": "Earth-built; delivered on #22 (1/5) by USSC Ascendancy"
+    }
+  ],
+  "missions": [
+    {
+      "ref": 1,
+      "origin": "Mars",
+      "dest": "Jupiter",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 14.74,
+      "distAU": 5.32,
+      "durM": 0.0539,
+      "speedC": 0.1,
+      "mission": "Jupiter O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 1,
+      "ship": "Prototype",
+      "startM": 0.0,
+      "endM": 0.054,
+      "refitEndM": 2.054
+    },
+    {
+      "ref": 2,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 4.68,
+      "distAU": 1.69,
+      "durM": 0.0393,
+      "speedC": 0.1,
+      "mission": "Resupply",
+      "type": "RESUPPLY",
+      "delivers": null,
+      "seq": 2,
+      "ship": "Prototype",
+      "startM": 6.0,
+      "endM": 6.039,
+      "refitEndM": 8.039
+    },
+    {
+      "ref": 3,
+      "origin": "Earth",
+      "dest": "Jupiter",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 6.33,
+      "distAU": 5.25,
+      "durM": 0.0415,
+      "speedC": 0.23,
+      "mission": "Jupiter O-2",
+      "type": "O",
+      "delivers": null,
+      "seq": 3,
+      "ship": "USSC Ascendancy",
+      "startM": 12.0,
+      "endM": 12.041,
+      "refitEndM": 14.041
+    },
+    {
+      "ref": 8,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply + Mars-1 delivery",
+      "type": "DELIVERY",
+      "delivers": "Mars-1",
+      "seq": 4,
+      "ship": "USSC Ascendancy",
+      "startM": 14.041,
+      "endM": 14.077,
+      "refitEndM": 16.077
+    },
+    {
+      "ref": 4,
+      "origin": "Mars",
+      "dest": "Venus",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 1.94,
+      "distAU": 1.61,
+      "durM": 0.0364,
+      "speedC": 0.23,
+      "mission": "Venus O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 5,
+      "ship": "Mars-1",
+      "startM": 14.291,
+      "endM": 14.328,
+      "refitEndM": 16.328
+    },
+    {
+      "ref": 5,
+      "origin": "Mars",
+      "dest": "Saturn",
+      "loiterM": 3.0,
+      "loiterStr": "3 months",
+      "rtHours": 11.62,
+      "distAU": 9.64,
+      "durM": 3.0159,
+      "speedC": 0.23,
+      "mission": "Saturn HO-1",
+      "type": "HO",
+      "delivers": null,
+      "seq": 6,
+      "ship": "Mars-1",
+      "startM": 16.328,
+      "endM": 19.344,
+      "refitEndM": 21.344
+    },
+    {
+      "ref": 9,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply + Mars-2 delivery",
+      "type": "DELIVERY",
+      "delivers": "Mars-2",
+      "seq": 7,
+      "ship": "USSC Ascendancy",
+      "startM": 16.578,
+      "endM": 16.613,
+      "refitEndM": 18.613
+    },
+    {
+      "ref": 6,
+      "origin": "Mars",
+      "dest": "Titan",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 11.62,
+      "distAU": 9.64,
+      "durM": 0.0497,
+      "speedC": 0.23,
+      "mission": "Titan O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 8,
+      "ship": "Mars-2",
+      "startM": 16.828,
+      "endM": 16.878,
+      "refitEndM": 18.878
+    },
+    {
+      "ref": 7,
+      "origin": "Earth",
+      "dest": "Titan",
+      "loiterM": 3.0,
+      "loiterStr": "3 months",
+      "rtHours": 11.58,
+      "distAU": 9.61,
+      "durM": 3.0159,
+      "speedC": 0.23,
+      "mission": "Titan HL-1",
+      "type": "HL",
+      "delivers": null,
+      "seq": 9,
+      "ship": "Earth-2",
+      "startM": 18.0,
+      "endM": 21.016,
+      "refitEndM": 23.016
+    },
+    {
+      "ref": 10,
+      "origin": "Mars",
+      "dest": "Earth",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0365,
+      "speedC": 0.23,
+      "mission": "Sample/personnel return",
+      "type": "RETURN",
+      "delivers": null,
+      "seq": 10,
+      "ship": "Mars-2",
+      "startM": 18.878,
+      "endM": 18.914,
+      "refitEndM": 20.914
+    },
+    {
+      "ref": 11,
+      "origin": "Earth",
+      "dest": "Jupiter",
+      "loiterM": 3.0,
+      "loiterStr": "3 months",
+      "rtHours": 6.33,
+      "distAU": 5.25,
+      "durM": 3.0087,
+      "speedC": 0.23,
+      "mission": "Jupiter HO-1",
+      "type": "HO",
+      "delivers": null,
+      "seq": 11,
+      "ship": "USSC Ascendancy",
+      "startM": 19.128,
+      "endM": 22.136,
+      "refitEndM": 24.136
+    },
+    {
+      "ref": 12,
+      "origin": "Earth",
+      "dest": "Io",
+      "loiterM": 4.0,
+      "loiterStr": "4 months",
+      "rtHours": 6.33,
+      "distAU": 5.25,
+      "durM": 4.0087,
+      "speedC": 0.23,
+      "mission": "Io HL-1",
+      "type": "HL",
+      "delivers": null,
+      "seq": 12,
+      "ship": "Earth-2",
+      "startM": 23.016,
+      "endM": 27.025,
+      "refitEndM": 29.025
+    },
+    {
+      "ref": 13,
+      "origin": "Mars",
+      "dest": "Ceres",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 3.59,
+      "distAU": 2.98,
+      "durM": 0.0387,
+      "speedC": 0.23,
+      "mission": "Ceres O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 13,
+      "ship": "Mars-2",
+      "startM": 23.266,
+      "endM": 23.305,
+      "refitEndM": 25.305
+    },
+    {
+      "ref": 14,
+      "origin": "Mars",
+      "dest": "Ceres",
+      "loiterM": 2.0,
+      "loiterStr": "2 months",
+      "rtHours": 3.59,
+      "distAU": 2.98,
+      "durM": 2.0049,
+      "speedC": 0.23,
+      "mission": "Ceres HL-1",
+      "type": "HL",
+      "delivers": null,
+      "seq": 14,
+      "ship": "Mars-1",
+      "startM": 23.516,
+      "endM": 25.521,
+      "refitEndM": 27.521
+    },
+    {
+      "ref": 15,
+      "origin": "Earth",
+      "dest": "Uranus",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 23.16,
+      "distAU": 19.21,
+      "durM": 0.0646,
+      "speedC": 0.23,
+      "mission": "Uranus O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 15,
+      "ship": "USSC Ascendancy",
+      "startM": 24.136,
+      "endM": 24.201,
+      "refitEndM": 26.201
+    },
+    {
+      "ref": 22,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply (1/5) + Mars-3 delivery",
+      "type": "DELIVERY",
+      "delivers": "Mars-3",
+      "seq": 16,
+      "ship": "USSC Ascendancy",
+      "startM": 26.201,
+      "endM": 26.236,
+      "refitEndM": 28.236
+    },
+    {
+      "ref": 16,
+      "origin": "Earth",
+      "dest": "Uranus",
+      "loiterM": 4.0,
+      "loiterStr": "4 months",
+      "rtHours": 23.16,
+      "distAU": 19.21,
+      "durM": 4.0317,
+      "speedC": 0.23,
+      "mission": "Uranus HO-1",
+      "type": "HO",
+      "delivers": null,
+      "seq": 17,
+      "ship": "USSC Ascendancy",
+      "startM": 28.236,
+      "endM": 32.268,
+      "refitEndM": 34.268
+    },
+    {
+      "ref": 17,
+      "origin": "Mars",
+      "dest": "Enceladus",
+      "loiterM": 3.0,
+      "loiterStr": "3 months",
+      "rtHours": 11.62,
+      "distAU": 9.64,
+      "durM": 3.0159,
+      "speedC": 0.23,
+      "mission": "Enceladus HL-1",
+      "type": "HL",
+      "delivers": null,
+      "seq": 18,
+      "ship": "Mars-2",
+      "startM": 28.486,
+      "endM": 31.502,
+      "refitEndM": 33.502
+    },
+    {
+      "ref": 18,
+      "origin": "Mars",
+      "dest": "Neptune",
+      "loiterM": 4.0,
+      "loiterStr": "4 months",
+      "rtHours": 36.24,
+      "distAU": 30.07,
+      "durM": 4.0496,
+      "speedC": 0.23,
+      "mission": "Neptune HO-1",
+      "type": "HO",
+      "delivers": null,
+      "seq": 19,
+      "ship": "Mars-3",
+      "startM": 28.736,
+      "endM": 32.786,
+      "refitEndM": 34.786
+    },
+    {
+      "ref": 19,
+      "origin": "Mars",
+      "dest": "Pluto",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 47.61,
+      "distAU": 39.5,
+      "durM": 0.0989,
+      "speedC": 0.23,
+      "mission": "Pluto O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 20,
+      "ship": "Mars-1",
+      "startM": 28.986,
+      "endM": 29.085,
+      "refitEndM": 31.085
+    },
+    {
+      "ref": 20,
+      "origin": "Mars",
+      "dest": "Saturn",
+      "loiterM": 5.0,
+      "loiterStr": "5 months",
+      "rtHours": 11.62,
+      "distAU": 9.64,
+      "durM": 5.0159,
+      "speedC": 0.23,
+      "mission": "Saturn HO-2",
+      "type": "HO",
+      "delivers": null,
+      "seq": 21,
+      "ship": "Mars-1",
+      "startM": 31.085,
+      "endM": 36.101,
+      "refitEndM": 38.101
+    },
+    {
+      "ref": 21,
+      "origin": "Earth",
+      "dest": "Jupiter",
+      "loiterM": 4.0,
+      "loiterStr": "4 months",
+      "rtHours": 6.33,
+      "distAU": 5.25,
+      "durM": 4.0087,
+      "speedC": 0.23,
+      "mission": "Jupiter HO-2",
+      "type": "HO",
+      "delivers": null,
+      "seq": 22,
+      "ship": "Earth-2",
+      "startM": 31.335,
+      "endM": 35.344,
+      "refitEndM": 37.344
+    },
+    {
+      "ref": 22,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply (2/5)",
+      "type": "RESUPPLY",
+      "delivers": null,
+      "seq": 23,
+      "ship": "USSC Ascendancy",
+      "startM": 34.268,
+      "endM": 34.304,
+      "refitEndM": 36.304
+    },
+    {
+      "ref": 22,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply (3/5)",
+      "type": "RESUPPLY",
+      "delivers": null,
+      "seq": 24,
+      "ship": "USSC Ascendancy",
+      "startM": 36.304,
+      "endM": 36.339,
+      "refitEndM": 38.339
+    },
+    {
+      "ref": 22,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply (4/5)",
+      "type": "RESUPPLY",
+      "delivers": null,
+      "seq": 25,
+      "ship": "Earth-2",
+      "startM": 37.344,
+      "endM": 37.38,
+      "refitEndM": 39.38
+    },
+    {
+      "ref": 22,
+      "origin": "Earth",
+      "dest": "Mars",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0356,
+      "speedC": 0.23,
+      "mission": "Resupply (5/5)",
+      "type": "RESUPPLY",
+      "delivers": null,
+      "seq": 26,
+      "ship": "USSC Ascendancy",
+      "startM": 38.339,
+      "endM": 38.375,
+      "refitEndM": 40.375
+    },
+    {
+      "ref": 23,
+      "origin": "Mars",
+      "dest": "Ceres",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 3.59,
+      "distAU": 2.98,
+      "durM": 0.0387,
+      "speedC": 0.23,
+      "mission": "Ceres O-2",
+      "type": "O",
+      "delivers": null,
+      "seq": 27,
+      "ship": "Mars-2",
+      "startM": 38.589,
+      "endM": 38.628,
+      "refitEndM": 40.628
+    },
+    {
+      "ref": 24,
+      "origin": "Earth",
+      "dest": "Uranus",
+      "loiterM": 5.0,
+      "loiterStr": "5 months",
+      "rtHours": 23.16,
+      "distAU": 19.21,
+      "durM": 5.0317,
+      "speedC": 0.23,
+      "mission": "Uranus HO-2",
+      "type": "HO",
+      "delivers": null,
+      "seq": 28,
+      "ship": "Earth-2",
+      "startM": 39.38,
+      "endM": 44.411,
+      "refitEndM": 46.411
+    },
+    {
+      "ref": 25,
+      "origin": "Earth",
+      "dest": "Mercury",
+      "loiterM": 0.0329,
+      "loiterStr": "1 Earth day",
+      "rtHours": 1.25,
+      "distAU": 1.04,
+      "durM": 0.0346,
+      "speedC": 0.23,
+      "mission": "Mercury O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 29,
+      "ship": "USSC Ascendancy",
+      "startM": 40.375,
+      "endM": 40.41,
+      "refitEndM": 42.41
+    },
+    {
+      "ref": 26,
+      "origin": "Mars",
+      "dest": "Earth",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0365,
+      "speedC": 0.23,
+      "mission": "Personnel exchange (1/5)",
+      "type": "RETURN",
+      "delivers": null,
+      "seq": 30,
+      "ship": "Mars-3",
+      "startM": 40.625,
+      "endM": 40.662,
+      "refitEndM": 42.662
+    },
+    {
+      "ref": 26,
+      "origin": "Mars",
+      "dest": "Earth",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0365,
+      "speedC": 0.23,
+      "mission": "Personnel exchange (2/5)",
+      "type": "RETURN",
+      "delivers": null,
+      "seq": 31,
+      "ship": "Mars-1",
+      "startM": 40.875,
+      "endM": 40.912,
+      "refitEndM": 42.912
+    },
+    {
+      "ref": 26,
+      "origin": "Mars",
+      "dest": "Earth",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0365,
+      "speedC": 0.23,
+      "mission": "Personnel exchange (3/5)",
+      "type": "RETURN",
+      "delivers": null,
+      "seq": 32,
+      "ship": "Mars-2",
+      "startM": 41.125,
+      "endM": 41.162,
+      "refitEndM": 43.162
+    },
+    {
+      "ref": 26,
+      "origin": "Mars",
+      "dest": "Earth",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0365,
+      "speedC": 0.23,
+      "mission": "Personnel exchange (4/5)",
+      "type": "RETURN",
+      "delivers": null,
+      "seq": 33,
+      "ship": "Mars-3",
+      "startM": 42.662,
+      "endM": 42.698,
+      "refitEndM": 44.698
+    },
+    {
+      "ref": 26,
+      "origin": "Mars",
+      "dest": "Earth",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 2.03,
+      "distAU": 1.69,
+      "durM": 0.0365,
+      "speedC": 0.23,
+      "mission": "Personnel exchange (5/5)",
+      "type": "RETURN",
+      "delivers": null,
+      "seq": 34,
+      "ship": "Mars-1",
+      "startM": 42.912,
+      "endM": 42.948,
+      "refitEndM": 44.948
+    },
+    {
+      "ref": 27,
+      "origin": "Mars",
+      "dest": "Ganymede",
+      "loiterM": 0.0338,
+      "loiterStr": "1 sol",
+      "rtHours": 6.41,
+      "distAU": 5.32,
+      "durM": 0.0425,
+      "speedC": 0.23,
+      "mission": "Ganymede O-1",
+      "type": "O",
+      "delivers": null,
+      "seq": 35,
+      "ship": "Mars-2",
+      "startM": 43.162,
+      "endM": 43.204,
+      "refitEndM": 45.204
+    },
+    {
+      "ref": 28,
+      "origin": "Mars",
+      "dest": "Callisto",
+      "loiterM": 2.0,
+      "loiterStr": "2 months",
+      "rtHours": 6.41,
+      "distAU": 5.32,
+      "durM": 2.0088,
+      "speedC": 0.23,
+      "mission": "Callisto HL-1",
+      "type": "HL",
+      "delivers": null,
+      "seq": 36,
+      "ship": "Mars-3",
+      "startM": 44.698,
+      "endM": 46.707,
+      "refitEndM": 48.707
+    },
+    {
+      "ref": 29,
+      "origin": "Mars",
+      "dest": "Ganymede",
+      "loiterM": 3.0,
+      "loiterStr": "3 months",
+      "rtHours": 6.41,
+      "distAU": 5.32,
+      "durM": 3.0088,
+      "speedC": 0.23,
+      "mission": "Ganymede HL-1",
+      "type": "HL",
+      "delivers": null,
+      "seq": 37,
+      "ship": "Mars-1",
+      "startM": 44.948,
+      "endM": 47.957,
+      "refitEndM": 49.957
+    },
+    {
+      "ref": 29,
+      "origin": "Mars",
+      "dest": "Ganymede",
+      "loiterM": 3.0,
+      "loiterStr": "3 months",
+      "rtHours": 6.41,
+      "distAU": 5.32,
+      "durM": 3.0088,
+      "speedC": 0.23,
+      "mission": "Ganymede HL-2",
+      "type": "HL",
+      "delivers": null,
+      "seq": 38,
+      "ship": "Mars-2",
+      "startM": 45.204,
+      "endM": 48.213,
+      "refitEndM": 50.213
+    }
+  ]
+};
+
+const BODY_ORDER = [
+  { name: "Mercury", au: "0.39 AU" },
+  { name: "Venus", au: "0.72 AU" },
+  { name: "Ceres", au: "2.77 AU" },
+  { name: "Jupiter", au: "5.20 AU" },
+  { name: "Io", au: "5.20 AU" },
+  { name: "Ganymede", au: "5.20 AU" },
+  { name: "Callisto", au: "5.20 AU" },
+  { name: "Saturn", au: "9.58 AU" },
+  { name: "Titan", au: "9.58 AU" },
+  { name: "Enceladus", au: "9.58 AU" },
+  { name: "Uranus", au: "19.2 AU" },
+  { name: "Neptune", au: "30.0 AU" },
+  { name: "Pluto", au: "39.5 AU" },
+];
+
+const TYPE_COLORS = {
+  O: "#38bdf8",
+  HO: "#a78bfa",
+  HL: "#34d399",
+  RESUPPLY: "#fbbf24",
+  DELIVERY: "#fbbf24",
+  RETURN: "#fb7185",
+};
+
+const state = {
+  fleet: "ALL",
+  type: "ALL",
+  dest: "ALL",
+  showRefit: true,
+  showDelivery: true,
+  opsOnly: false,
+  selectedSeq: null,
+  selectedBuild: null,
+  cursorM: 48.0,
+};
+
+function fmtYM(m) {
+  const eps = 1e-6;
+  const r = Math.round(m * 10) / 10;
+  if (r < -eps) {
+    const y = Math.floor(r / 12);
+    const mo = r - y * 12 + 1;
+    return `Y${y} M${mo.toFixed(1)}`;
+  } else {
+    const y = Math.floor((r + eps) / 12) + 1;
+    const mo = r - (y - 1) * 12 + 1;
+    return `Y${y} M${mo.toFixed(1)}`;
+  }
+}
+
+function fmtTransit(hr) {
+  if (hr < 24) return `${hr.toFixed(1)} hr`;
+  return `${(hr / 24).toFixed(2)} d (${hr.toFixed(0)} hr)`;
+}
+
+function matchesFilters(m) {
+  const ship = DATA.ships.find(s => s.id === m.ship);
+  if (state.fleet !== "ALL" && ship.fleet !== state.fleet) return false;
+  if (state.type !== "ALL") {
+    if (state.type === "RESUPPLY") {
+      if (m.type !== "RESUPPLY" && m.type !== "DELIVERY") return false;
+    } else if (m.type !== state.type) return false;
+  }
+  if (state.dest !== "ALL" && m.dest !== state.dest) return false;
+  return true;
+}
+
+// Populate destination dropdown
+const destSel = document.getElementById("destSelect");
+const uniqueDests = Array.from(new Set(DATA.missions.map(m => m.dest))).sort();
+uniqueDests.forEach(d => {
+  const opt = document.createElement("option");
+  opt.value = d;
+  opt.textContent = d;
+  destSel.appendChild(opt);
+});
+
+// Tooltip helpers
+const tooltip = document.getElementById("tooltip");
+function showTip(evt, title, sub, meta) {
+  tooltip.innerHTML = `<div class="t-title">${title}</div><div class="t-sub">${sub}</div><div class="t-meta">${meta}</div>`;
+  tooltip.style.display = "block";
+  moveTip(evt);
+}
+function moveTip(evt) {
+  const pad = 14;
+  let x = evt.clientX + pad;
+  let y = evt.clientY + pad;
+  const r = tooltip.getBoundingClientRect();
+  if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
+  if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
+  tooltip.style.left = `${x}px`;
+  tooltip.style.top = `${y}px`;
+}
+function hideTip() { tooltip.style.display = "none"; }
+
+function svgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== null) el.textContent = text;
+  return el;
+}
+
+function renderChart() {
+  const svg = document.getElementById("timeline");
+  svg.innerHTML = "";
+
+  const W = 1380;
+  const leftPad = 175;
+  const rightPad = 28;
+  const topPad = 42;
+  const rowH = 56;
+  const ships = DATA.ships;
+  const H = topPad + ships.length * rowH + 26;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const minM = state.opsOnly ? 0 : -24;
+  const maxM = 52;
+  const plotW = W - leftPad - rightPad;
+  const xOf = m => leftPad + ((m - minM) / (maxM - minM)) * plotW;
+
+  // Defs for hatch patterns
+  const defs = svgEl("defs");
+  const pBuild = svgEl("pattern", { id: "buildHatch", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  pBuild.appendChild(svgEl("rect", { width: 8, height: 8, fill: "#1e2c4a" }));
+  pBuild.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#3b5384", "stroke-width": 4 }));
+  defs.appendChild(pBuild);
+
+  const pRefit = svgEl("pattern", { id: "refitHatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" });
+  pRefit.appendChild(svgEl("rect", { width: 6, height: 6, fill: "rgba(148,163,184,0.10)" }));
+  pRefit.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "rgba(148,163,184,0.28)", "stroke-width": 2 }));
+  defs.appendChild(pRefit);
+
+  const arrow = svgEl("marker", { id: "delivArrow", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
+  arrow.appendChild(svgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#fbbf24" }));
+  defs.appendChild(arrow);
+  svg.appendChild(defs);
+
+  // Year & quarter gridlines
+  const yearTicks = [-24, -12, 0, 12, 24, 36, 48];
+  const yearLabels = { "-24": "Y-2", "-12": "Y-1", "0": "Y1", "12": "Y2", "24": "Y3", "36": "Y4", "48": "Y5" };
+  for (let m = minM; m <= maxM; m += 3) {
+    const x = xOf(m);
+    const isYr = m % 12 === 0;
+    svg.appendChild(svgEl("line", {
+      x1: x, y1: topPad - 8, x2: x, y2: H - 16,
+      stroke: m === 0 ? "#38bdf8" : (isYr ? "#263a62" : "#15213a"),
+      "stroke-width": m === 0 ? 1.6 : (isYr ? 1.1 : 0.7),
+      "stroke-dasharray": m === 0 ? "4 3" : "none"
+    }));
+    if (isYr && yearLabels[String(m)]) {
+      svg.appendChild(svgEl("text", {
+        x: x + 4, y: 20, fill: m === 0 ? "#38bdf8" : "#cbd5e1",
+        "font-size": 12, "font-weight": 700, "font-family": "var(--font-mono)"
+      }, yearLabels[String(m)]));
+    } else if (m % 6 === 0 && m > minM && m < maxM) {
+      svg.appendChild(svgEl("text", {
+        x: x + 3, y: 31, fill: "#5c7094", "font-size": 9.5, "font-family": "var(--font-mono)"
+      }, "M7"));
+    }
+  }
+  if (!state.opsOnly) {
+    svg.appendChild(svgEl("text", {
+      x: xOf(0) + 5, y: 33, fill: "#38bdf8", "font-size": 9.5, "font-weight": 600
+    }, "Launch #1"));
+  }
+
+  // Swimlanes
+  const shipY = {};
+  ships.forEach((s, idx) => {
+    const y0 = topPad + idx * rowH;
+    const cy = y0 + rowH / 2;
+    shipY[s.id] = cy;
+
+    // Alternating lane bg
+    svg.appendChild(svgEl("rect", {
+      x: leftPad, y: y0, width: plotW, height: rowH,
+      fill: idx % 2 === 0 ? "rgba(15, 24, 44, 0.55)" : "rgba(10, 17, 32, 0.35)"
+    }));
+    svg.appendChild(svgEl("line", {
+      x1: 0, y1: y0 + rowH, x2: W - rightPad, y2: y0 + rowH,
+      stroke: "#182644", "stroke-width": 1
+    }));
+
+    // Fleet color bar on left
+    const fCol = s.fleet === "Prototype" ? "#94a3b8" : (s.fleet === "Earth" ? "#38bdf8" : "#fb923c");
+    svg.appendChild(svgEl("rect", { x: 6, y: y0 + 10, width: 4, height: rowH - 20, rx: 2, fill: fCol }));
+
+    // Ship label
+    svg.appendChild(svgEl("text", {
+      x: 18, y: cy - 3, fill: "#f1f5f9", "font-size": 12.5, "font-weight": 700
+    }, s.id));
+    svg.appendChild(svgEl("text", {
+      x: 18, y: cy + 13, fill: "#8ea3c7", "font-size": 10.5, "font-family": "var(--font-mono)"
+    }, s.role));
+
+    // Build bar (1 Earth year)
+    if (s.buildEnd > minM) {
+      const bx1 = xOf(Math.max(s.buildStart, minM));
+      const bx2 = xOf(s.buildEnd);
+      const bw = Math.max(4, bx2 - bx1);
+      const gBuild = svgEl("g", { class: "mission-el" + (state.selectedBuild === s.id ? " selected" : "") });
+      gBuild.appendChild(svgEl("rect", {
+        x: bx1, y: cy - 12, width: bw, height: 24, rx: 4,
+        fill: "url(#buildHatch)", stroke: "#64748b", "stroke-width": 1
+      }));
+      if (bw > 52) {
+        gBuild.appendChild(svgEl("text", {
+          x: bx1 + bw / 2, y: cy + 4, "text-anchor": "middle",
+          fill: "#cbd5e1", "font-size": 10, "font-weight": 600, "font-family": "var(--font-mono)"
+        }, "BUILD (1 yr)"));
+      }
+      gBuild.addEventListener("mouseenter", e => showTip(e, `${s.id} — Construction`, `${fmtYM(s.buildStart)} → ${fmtYM(s.buildEnd)} (1.0 Earth yr)`, s.note));
+      gBuild.addEventListener("mousemove", moveTip);
+      gBuild.addEventListener("mouseleave", hideTip);
+      gBuild.addEventListener("click", () => {
+        state.selectedSeq = null;
+        state.selectedBuild = s.id;
+        renderAll();
+      });
+      svg.appendChild(gBuild);
+    }
+  });
+
+  // Refit bars (drawn underneath missions)
+  if (state.showRefit) {
+    DATA.missions.forEach(m => {
+      if (m.refitEndM < minM) return;
+      const matched = matchesFilters(m);
+      const cy = shipY[m.ship];
+      const rx1 = xOf(Math.max(m.endM, minM));
+      const rx2 = xOf(Math.min(m.refitEndM, maxM));
+      const rw = Math.max(2, rx2 - rx1);
+      svg.appendChild(svgEl("rect", {
+        x: rx1, y: cy - 8, width: rw, height: 16, rx: 2,
+        fill: "url(#refitHatch)", stroke: "rgba(148,163,184,0.35)",
+        "stroke-dasharray": "2 2", "stroke-width": 0.8,
+        opacity: matched ? 1 : 0.12
+      }));
+    });
+  }
+
+  // Delivery connectors (USSC Ascendancy -> Mars-1, Mars-2, Mars-3)
+  if (state.showDelivery) {
+    DATA.missions.filter(m => m.delivers).forEach(m => {
+      if (m.startM < minM) return;
+      const x = xOf(m.startM);
+      const y1 = shipY[m.ship] + 10;
+      const y2 = shipY[m.delivers] - 13;
+      const path = svgEl("path", {
+        d: `M ${x} ${y1} C ${x + 14} ${(y1 + y2) / 2}, ${x - 14} ${(y1 + y2) / 2}, ${x} ${y2}`,
+        fill: "none", stroke: "#fbbf24", "stroke-width": 1.4,
+        "stroke-dasharray": "4 3", "marker-end": "url(#delivArrow)",
+        opacity: matchesFilters(m) ? 0.85 : 0.15
+      });
+      svg.appendChild(path);
+    });
+  }
+
+  // Mission bars & markers
+  DATA.missions.forEach(m => {
+    if (m.endM < minM) return;
+    const matched = matchesFilters(m);
+    const cy = shipY[m.ship];
+    const col = TYPE_COLORS[m.type] || "#38bdf8";
+    const isSel = state.selectedSeq === m.seq;
+    const g = svgEl("g", {
+      class: "mission-el" + (!matched ? " dimmed" : "") + (isSel ? " selected" : "")
+    });
+
+    const isLong = m.loiterM >= 1.0;
+    if (isLong) {
+      const x1 = xOf(Math.max(m.startM, minM));
+      const x2 = xOf(Math.min(m.endM, maxM));
+      const w = Math.max(10, x2 - x1);
+      g.appendChild(svgEl("rect", {
+        x: x1, y: cy - 13, width: w, height: 26, rx: 5,
+        fill: col, "fill-opacity": 0.88,
+        stroke: isSel ? "#ffffff" : "rgba(255,255,255,0.28)", "stroke-width": isSel ? 2 : 1
+      }));
+      if (w > 44) {
+        g.appendChild(svgEl("text", {
+          x: x1 + w / 2, y: cy + 3.5, "text-anchor": "middle",
+          fill: "#06101e", "font-size": 10, "font-weight": 700
+        }, m.mission));
+      }
+    } else {
+      // Short 1-day / 1-sol mission: diamond marker
+      const cx = xOf(m.startM);
+      const r = m.type === "DELIVERY" ? 7.5 : 6.2;
+      g.appendChild(svgEl("polygon", {
+        points: `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`,
+        fill: col, stroke: isSel ? "#ffffff" : "#070b14", "stroke-width": isSel ? 2 : 1.2
+      }));
+      // Compact label above/below for key probe & delivery runs
+      if (m.type === "O" || m.type === "DELIVERY") {
+        const lbl = m.type === "DELIVERY" ? m.delivers : m.mission.replace(" ", " ");
+        g.appendChild(svgEl("text", {
+          x: cx, y: cy - 11, "text-anchor": "middle",
+          fill: col, "font-size": 9, "font-weight": 600
+        }, lbl));
+      }
+    }
+
+    g.addEventListener("mouseenter", e => {
+      const deliv = m.delivers ? `<br><b style="color:#fbbf24">Delivers ${m.delivers} to Mars</b>` : "";
+      showTip(
+        e,
+        `Seq ${m.seq} (Ref #${m.ref}) — ${m.mission}`,
+        `${m.ship} · ${m.origin} → ${m.dest}`,
+        `Launch: ${fmtYM(m.startM)} · Return: ${fmtYM(m.endM)}<br>Loiter: ${m.loiterStr} · RT transit: ${fmtTransit(m.rtHours)} (${m.distAU} AU @ ${m.speedC}c)<br>Refit ready: ${fmtYM(m.refitEndM)}${deliv}`
+      );
+    });
+    g.addEventListener("mousemove", moveTip);
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => {
+      state.selectedBuild = null;
+      state.selectedSeq = m.seq;
+      renderAll();
+    });
+    svg.appendChild(g);
+  });
+
+  // Live Scrubber Playhead
+  if (state.cursorM >= minM && state.cursorM <= maxM) {
+    const cx = xOf(state.cursorM);
+    svg.appendChild(svgEl("line", {
+      x1: cx, y1: topPad - 10, x2: cx, y2: H - 14,
+      stroke: "#38bdf8", "stroke-width": 1.6, "pointer-events": "none"
+    }));
+    svg.appendChild(svgEl("polygon", {
+      points: `${cx - 5},${topPad - 10} ${cx + 5},${topPad - 10} ${cx},${topPad - 3}`,
+      fill: "#38bdf8", "pointer-events": "none"
+    }));
+  }
+}
+
+function renderScrubberStatus() {
+  const t = state.cursorM;
+  document.getElementById("scrubTime").textContent = fmtYM(t);
+
+  let building = 0, inSpace = 0, refitting = 0, ready = 0;
+  DATA.ships.forEach(s => {
+    if (t >= s.buildStart && t < s.buildEnd) {
+      building++;
+      return;
+    }
+    if (t < s.buildStart) return;
+    const mActive = DATA.missions.find(m => m.ship === s.id && t >= m.startM && t <= m.endM);
+    if (mActive) { inSpace++; return; }
+    const mRefit = DATA.missions.find(m => m.ship === s.id && t > m.endM && t < m.refitEndM);
+    if (mRefit) { refitting++; return; }
+    ready++;
+  });
+
+  const visited = new Set();
+  DATA.missions.forEach(m => {
+    if (m.startM <= t && m.dest !== "Earth" && m.dest !== "Mars") visited.add(m.dest);
+  });
+
+  document.getElementById("scrubStatus").innerHTML =
+    `<span>Building: <b>${building}</b></span>` +
+    `<span>In space: <b style="color:var(--emerald)">${inSpace}</b></span>` +
+    `<span>Refitting: <b style="color:var(--amber)">${refitting}</b></span>` +
+    `<span>Ready: <b style="color:var(--cyan)">${ready}</b></span>` +
+    `<span>Bodies explored: <b>${visited.size}/${BODY_ORDER.length}</b></span>`;
+}
+
+function renderBodies() {
+  const grid = document.getElementById("bodiesGrid");
+  grid.innerHTML = "";
+  const t = state.cursorM;
+  let visitedNow = 0;
+
+  BODY_ORDER.forEach(b => {
+    const ms = DATA.missions.filter(m => m.dest === b.name);
+    const msNow = ms.filter(m => m.startM <= t);
+    if (msNow.length > 0) visitedNow++;
+    const cO = ms.filter(m => m.type === "O").length;
+    const cHO = ms.filter(m => m.type === "HO").length;
+    const cHL = ms.filter(m => m.type === "HL").length;
+
+    const div = document.createElement("div");
+    div.className = "body-chip" + (state.dest === b.name ? " active" : "") + (msNow.length === 0 ? " unvisited" : "");
+    div.innerHTML = `
+      <div class="body-name"><span>${b.name}</span><span class="body-au">${b.au}</span></div>
+      <div class="badges">
+        ${cO ? `<span class="b-tag b-O">O ×${cO}</span>` : ""}
+        ${cHO ? `<span class="b-tag b-HO">HO ×${cHO}</span>` : ""}
+        ${cHL ? `<span class="b-tag b-HL">HL ×${cHL}</span>` : ""}
+      </div>`;
+    div.addEventListener("click", () => {
+      state.dest = state.dest === b.name ? "ALL" : b.name;
+      destSel.value = state.dest;
+      renderAll();
+    });
+    grid.appendChild(div);
+  });
+  document.getElementById("visitedCount").textContent = `${visitedNow} / ${BODY_ORDER.length} reached by ${fmtYM(t)}`;
+}
+
+function renderInspector() {
+  const box = document.getElementById("inspector");
+  const btn = document.getElementById("btnClearSel");
+  if (state.selectedSeq !== null) {
+    btn.style.display = "inline-block";
+    const m = DATA.missions.find(x => x.seq === state.selectedSeq);
+    box.innerHTML = `
+      <div class="kv-list">
+        <div class="k">Mission</div><div class="v sans"><b>${m.mission}</b> (Seq ${m.seq}, Ref #${m.ref})</div>
+        <div class="k">Ship</div><div class="v sans">${m.ship} (${m.speedC}c)</div>
+        <div class="k">Route</div><div class="v sans">${m.origin} → ${m.dest} (round trip)</div>
+        <div class="k">Mean Distance</div><div class="v">${m.distAU} AU</div>
+        <div class="k">RT Transit</div><div class="v">${fmtTransit(m.rtHours)}</div>
+        <div class="k">Loiter</div><div class="v">${m.loiterStr}</div>
+        <div class="k">Launch</div><div class="v">${fmtYM(m.startM)}</div>
+        <div class="k">Return</div><div class="v">${fmtYM(m.endM)}</div>
+        <div class="k">Refit Ready</div><div class="v">${fmtYM(m.refitEndM)} (+2 mo)</div>
+        ${m.delivers ? `<div class="k">Fleet Delivery</div><div class="v sans" style="color:var(--amber)"><b>Delivers ${m.delivers} to Mars</b></div>` : ""}
+      </div>`;
+  } else if (state.selectedBuild !== null) {
+    btn.style.display = "inline-block";
+    const s = DATA.ships.find(x => x.id === state.selectedBuild);
+    const cnt = DATA.missions.filter(m => m.ship === s.id).length;
+    box.innerHTML = `
+      <div class="kv-list">
+        <div class="k">Ship</div><div class="v sans"><b>${s.id}</b> (${s.role})</div>
+        <div class="k">Build Start</div><div class="v">${fmtYM(s.buildStart)}</div>
+        <div class="k">Ready / Deliv.</div><div class="v">${fmtYM(s.buildEnd)} (1.0 Earth yr)</div>
+        <div class="k">Total Missions</div><div class="v">${cnt} round trips</div>
+        <div class="k">Notes</div><div class="v sans">${s.note}</div>
+      </div>`;
+  } else {
+    btn.style.display = "none";
+    box.innerHTML = `<div class="inspector-empty">Click any mission bar, probe marker, build phase, or table row to inspect its exact timing and transit physics.</div>`;
+  }
+}
+
+function renderTable() {
+  const tbody = document.getElementById("manifestBody");
+  tbody.innerHTML = "";
+  const filtered = DATA.missions.filter(matchesFilters);
+  document.getElementById("rowCount").textContent = filtered.length;
+
+  filtered.forEach(m => {
+    const tr = document.createElement("tr");
+    if (state.selectedSeq === m.seq) tr.classList.add("selected");
+    const badgeClass =
+      m.type === "O" ? "b-O" :
+      m.type === "HO" ? "b-HO" :
+      m.type === "HL" ? "b-HL" :
+      (m.type === "RESUPPLY" || m.type === "DELIVERY") ? "b-RES" : "b-RET";
+    tr.innerHTML = `
+      <td class="mono">${m.seq}</td>
+      <td class="mono" style="color:var(--muted)">#${m.ref}</td>
+      <td class="mono">${fmtYM(m.startM)}</td>
+      <td class="mono">${fmtYM(m.endM)}</td>
+      <td class="mono" style="color:var(--muted)">${fmtYM(m.refitEndM)}</td>
+      <td><b>${m.ship}</b></td>
+      <td>${m.origin} → ${m.dest}</td>
+      <td class="mono">${m.loiterStr}</td>
+      <td class="mono" style="color:var(--muted)">${fmtTransit(m.rtHours)}</td>
+      <td><span class="b-tag ${badgeClass}">${m.mission}</span></td>`;
+    tr.addEventListener("click", () => {
+      state.selectedBuild = null;
+      state.selectedSeq = m.seq;
+      renderAll();
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function renderAll() {
+  renderChart();
+  renderScrubberStatus();
+  renderBodies();
+  renderInspector();
+  renderTable();
+}
+
+// Wire controls
+document.querySelectorAll("#fleetFilters .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#fleetFilters .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.fleet = btn.dataset.fleet;
+    renderAll();
+  });
+});
+document.querySelectorAll("#typeFilters .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#typeFilters .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.type = btn.dataset.type;
+    renderAll();
+  });
+});
+destSel.addEventListener("change", () => { state.dest = destSel.value; renderAll(); });
+document.getElementById("chkRefit").addEventListener("change", e => { state.showRefit = e.target.checked; renderAll(); });
+document.getElementById("chkDelivery").addEventListener("change", e => { state.showDelivery = e.target.checked; renderAll(); });
+document.getElementById("chkOpsOnly").addEventListener("change", e => {
+  state.opsOnly = e.target.checked;
+  const sl = document.getElementById("timeSlider");
+  sl.min = state.opsOnly ? "0" : "-24";
+  if (state.opsOnly && state.cursorM < 0) { state.cursorM = 0; sl.value = "0"; }
+  renderAll();
+});
+document.getElementById("timeSlider").addEventListener("input", e => {
+  state.cursorM = parseFloat(e.target.value);
+  renderChart();
+  renderScrubberStatus();
+  renderBodies();
+});
+document.getElementById("btnClearSel").addEventListener("click", () => {
+  state.selectedSeq = null;
+  state.selectedBuild = null;
+  renderAll();
+});
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+document.getElementById("shipImgBtn").addEventListener("click", () => { lb.style.display = "flex"; });
+lb.addEventListener("click", () => { lb.style.display = "none"; });
+
+renderAll();
+</script>
+</body>
+</html>
