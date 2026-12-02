@@ -779,13 +779,21 @@ let selectedId = "1";
 
 function renderMenu() {
   const menu = document.getElementById("subsysMenu");
-  menu.innerHTML = "";
-  SUBSYSTEMS.forEach(s => {
-    const btn = document.createElement("button");
-    btn.className = "subsys-btn" + (s.id === selectedId ? " active" : "");
-    btn.innerHTML = `<span class="num-badge">0${s.id}</span><span>${s.name}</span>`;
-    btn.addEventListener("click", () => selectSubsys(s.id));
-    menu.appendChild(btn);
+  if (!menu.children.length) {
+    SUBSYSTEMS.forEach(s => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "subsys-btn";
+      btn.dataset.id = s.id;
+      btn.innerHTML = `<span class="num-badge">0${s.id}</span><span>${s.name}</span>`;
+      btn.addEventListener("click", () => selectSubsys(s.id));
+      menu.appendChild(btn);
+    });
+  }
+  menu.querySelectorAll(".subsys-btn").forEach(btn => {
+    const active = btn.dataset.id === selectedId;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
   });
 }
 
