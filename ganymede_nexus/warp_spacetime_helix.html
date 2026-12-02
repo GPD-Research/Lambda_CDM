@@ -275,6 +275,10 @@ function render() {
   const showOut = document.getElementById("chkOut").checked;
   let activeCount = 0, lastM = null;
 
+  function lerp3(a, b, f) {
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  }
+
   for (const w of WAKES) {
     if (w.t0 > curT) continue;
     activeCount++;
@@ -282,12 +286,16 @@ function render() {
     if (w.kind === "em" && !showEM) continue;
     if (w.kind !== "em" && !showOut) continue;
     const isGan = w.kind === "ganymede";
-    drawLine3D(w.segs[0][0], w.segs[0][1], isGan ? "#fef08a" : "#facc15", 4.0, 0.22, W, H);
-    drawLine3D(w.segs[0][0], w.segs[0][1], isGan ? "#ffffff" : "#fde047", isGan ? 1.8 : 1.25, 0.92, W, H);
-    if (curT >= w.t1 - 0.02) {
-      drawLine3D(w.segs[1][0], w.segs[1][1], "#f59e0b", 1.0, 0.72, W, H);
+    const outFrac = w.tArr > w.t0 ? Math.min(1, (curT - w.t0) / (w.tArr - w.t0)) : 1;
+    const outEnd = lerp3(w.segs[0][0], w.segs[0][1], outFrac);
+    drawLine3D(w.segs[0][0], outEnd, isGan ? "#fef08a" : "#facc15", 4.0, 0.22, W, H);
+    drawLine3D(w.segs[0][0], outEnd, isGan ? "#ffffff" : "#fde047", isGan ? 1.8 : 1.25, 0.92, W, H);
+    if (curT >= w.tDep) {
+      const retFrac = w.t1 > w.tDep ? Math.min(1, (curT - w.tDep) / (w.t1 - w.tDep)) : 1;
+      const retEnd = lerp3(w.segs[1][0], w.segs[1][1], retFrac);
+      drawLine3D(w.segs[1][0], retEnd, "#f59e0b", 1.0, 0.72, W, H);
     }
-    if (isGan) {
+    if (isGan && curT >= w.tArr) {
       const gp = proj(w.pOut, W, H);
       ctx.beginPath(); ctx.arc(gp[0], gp[1], 4.2, 0, Math.PI * 2);
       ctx.fillStyle = "#fef08a"; ctx.fill();
