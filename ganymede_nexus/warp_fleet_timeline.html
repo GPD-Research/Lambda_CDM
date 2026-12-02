@@ -1788,7 +1788,7 @@ function renderChart() {
       }));
       // Compact label above/below for key probe & delivery runs
       if (m.type === "O" || m.type === "DELIVERY") {
-        const lbl = m.type === "DELIVERY" ? m.delivers : m.mission.replace(" ", " ");
+        const lbl = m.type === "DELIVERY" ? `→ ${m.delivers.split("-").pop()}` : m.mission;
         g.appendChild(svgEl("text", {
           x: cx, y: cy - 11, "text-anchor": "middle",
           fill: col, "font-size": 9, "font-weight": 600
