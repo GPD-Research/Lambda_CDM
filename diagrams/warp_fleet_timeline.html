@@ -1470,18 +1470,21 @@ const state = {
   cursorM: 48.0,
 };
 
+const DAYS_PER_MONTH = 365.25 / 12;
 function fmtYM(m) {
-  const eps = 1e-6;
-  const r = Math.round(m * 10) / 10;
-  if (r < -eps) {
-    const y = Math.floor(r / 12);
-    const mo = r - y * 12 + 1;
-    return `Y${y} M${mo.toFixed(1)}`;
+  const totalDays = Math.round(m * DAYS_PER_MONTH);
+  let y, remDays;
+  if (totalDays < 0) {
+    y = Math.floor(totalDays / 365.25);
+    remDays = totalDays - Math.round(y * 365.25);
   } else {
-    const y = Math.floor((r + eps) / 12) + 1;
-    const mo = r - (y - 1) * 12 + 1;
-    return `Y${y} M${mo.toFixed(1)}`;
+    y = Math.floor(totalDays / 365.25) + 1;
+    remDays = totalDays - Math.round((y - 1) * 365.25);
   }
+  if (remDays < 0) { y -= 1; remDays += 365; }
+  const mo = Math.min(12, Math.floor(remDays / DAYS_PER_MONTH) + 1);
+  const d = Math.max(1, Math.floor(remDays - (mo - 1) * DAYS_PER_MONTH) + 1);
+  return `Y${y} M${mo} D${d}`;
 }
 
 function fmtTransit(hr) {
