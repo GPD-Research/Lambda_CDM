@@ -519,7 +519,7 @@
       <span class="hint">Click header to collapse · Click image to enlarge</span>
     </summary>
     <div class="ship-card-body">
-      <div class="ship-img-wrap" id="shipImgBtn" title="Click to enlarge">
+      <div class="ship-img-wrap" id="shipImgBtn" role="button" tabindex="0" aria-label="Enlarge USSC Ascendancy cutaway diagram" title="Click or press Enter to enlarge">
         <img src="assets/ussc_ascendancy.jpg?v=927a3fe1" alt="USSC Ascendancy cutaway diagram" />
         <span class="ship-img-badge">Click to enlarge</span>
       </div>
@@ -1638,7 +1638,10 @@ function renderChart() {
       const bx1 = xOf(Math.max(s.buildStart, minM));
       const bx2 = xOf(s.buildEnd);
       const bw = Math.max(4, bx2 - bx1);
-      const gBuild = svgEl("g", { class: "mission-el" + (state.selectedBuild === s.id ? " selected" : "") });
+      const gBuild = svgEl("g", {
+        class: "mission-el" + (state.selectedBuild === s.id ? " selected" : ""),
+        tabindex: "0", role: "button", "aria-label": `${s.id} construction ${fmtYM(s.buildStart)} to ${fmtYM(s.buildEnd)}`
+      });
       gBuild.appendChild(svgEl("rect", {
         x: bx1, y: cy - 12, width: bw, height: 24, rx: 4,
         fill: "url(#buildHatch)", stroke: "#64748b", "stroke-width": 1
@@ -1652,11 +1655,13 @@ function renderChart() {
       gBuild.addEventListener("mouseenter", e => showTip(e, `${s.id} — Construction`, `${fmtYM(s.buildStart)} → ${fmtYM(s.buildEnd)} (1.0 Earth yr)`, s.note));
       gBuild.addEventListener("mousemove", moveTip);
       gBuild.addEventListener("mouseleave", hideTip);
-      gBuild.addEventListener("click", () => {
+      const selectBuild = () => {
         state.selectedSeq = null;
         state.selectedBuild = s.id;
         renderAll();
-      });
+      };
+      gBuild.addEventListener("click", selectBuild);
+      gBuild.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBuild(); } });
       svg.appendChild(gBuild);
     }
   });
@@ -1704,7 +1709,8 @@ function renderChart() {
     const col = TYPE_COLORS[m.type] || "#38bdf8";
     const isSel = state.selectedSeq === m.seq;
     const g = svgEl("g", {
-      class: "mission-el" + (!matched ? " dimmed" : "") + (isSel ? " selected" : "")
+      class: "mission-el" + (!matched ? " dimmed" : "") + (isSel ? " selected" : ""),
+      tabindex: "0", role: "button", "aria-label": `Seq ${m.seq} ${m.ship} ${m.origin} to ${m.dest}: ${m.mission}`
     });
 
     const isLong = m.loiterM >= 1.0;
@@ -1752,11 +1758,13 @@ function renderChart() {
     });
     g.addEventListener("mousemove", moveTip);
     g.addEventListener("mouseleave", hideTip);
-    g.addEventListener("click", () => {
+    const selectMission = () => {
       state.selectedBuild = null;
       state.selectedSeq = m.seq;
       renderAll();
-    });
+    };
+    g.addEventListener("click", selectMission);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectMission(); } });
     svg.appendChild(g);
   });
 
@@ -1825,6 +1833,9 @@ function renderBodies() {
 
     const div = document.createElement("div");
     div.className = "body-chip" + (state.dest === b.name ? " active" : "") + (msNow.length === 0 ? " unvisited" : "");
+    div.setAttribute("role", "button");
+    div.setAttribute("tabindex", "0");
+    div.setAttribute("aria-pressed", state.dest === b.name ? "true" : "false");
     div.innerHTML = `
       <div class="body-name"><span>${b.name}</span><span class="body-au">${b.au}</span></div>
       <div class="badges">
@@ -1832,11 +1843,13 @@ function renderBodies() {
         ${cHO ? `<span class="b-tag b-HO">HO ×${cHO}</span>` : ""}
         ${cHL ? `<span class="b-tag b-HL">HL ×${cHL}</span>` : ""}
       </div>`;
-    div.addEventListener("click", () => {
+    const toggleBody = () => {
       state.dest = state.dest === b.name ? "ALL" : b.name;
       destSel.value = state.dest;
       renderAll();
-    });
+    };
+    div.addEventListener("click", toggleBody);
+    div.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleBody(); } });
     grid.appendChild(div);
   });
   document.getElementById("visitedCount").textContent = `${visitedNow} / ${BODY_ORDER.length} reached by ${fmtYM(t)}`;
@@ -1887,6 +1900,7 @@ function renderTable() {
 
   filtered.forEach(m => {
     const tr = document.createElement("tr");
+    tr.setAttribute("tabindex", "0");
     if (state.selectedSeq === m.seq) tr.classList.add("selected");
     const badgeClass =
       m.type === "O" ? "b-O" :
@@ -1904,11 +1918,13 @@ function renderTable() {
       <td class="mono">${m.loiterStr}</td>
       <td class="mono" style="color:var(--muted)">${fmtTransit(m.rtHours)}</td>
       <td><span class="b-tag ${badgeClass}">${m.mission}</span></td>`;
-    tr.addEventListener("click", () => {
+    const selectRow = () => {
       state.selectedBuild = null;
       state.selectedSeq = m.seq;
       renderAll();
-    });
+    };
+    tr.addEventListener("click", selectRow);
+    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectRow(); } });
     tbody.appendChild(tr);
   });
 }
@@ -1962,8 +1978,13 @@ document.getElementById("btnClearSel").addEventListener("click", () => {
 
 // Lightbox
 const lb = document.getElementById("lightbox");
-document.getElementById("shipImgBtn").addEventListener("click", () => { lb.style.display = "flex"; });
-lb.addEventListener("click", () => { lb.style.display = "none"; });
+const shipImgBtn = document.getElementById("shipImgBtn");
+const openLb = () => { lb.style.display = "flex"; };
+const closeLb = () => { lb.style.display = "none"; };
+shipImgBtn.addEventListener("click", openLb);
+shipImgBtn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(); } });
+lb.addEventListener("click", closeLb);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.style.display === "flex") closeLb(); });
 
 renderAll();
 </script>
