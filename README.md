@@ -2,6 +2,9 @@
 
 The Standard Model of Cosmology. This package models a dynamically expanding universe governed by General Relativity, containing radiation, cold dark matter (CDM), and dark energy ($\Lambda$). 
 
+
+The *Ganymede Nexus* novel material that used to live in `ganymede_nexus/` now lives in [GPD-Research/Ganymede_Nexus](https://github.com/GPD-Research/Ganymede_Nexus).
+
 ## Overview
 This module computes the background expansion history and thermodynamic evolution of the cosmos. It bridges quantum field theory (for early-universe initial conditions and particle physics) with macroscopic geometric expansion, allowing for direct comparison against high-precision astronomical datasets.
 
