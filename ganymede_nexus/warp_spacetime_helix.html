@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Ganymede Nexus — 6-Year Helical Spacetime Warp-Wake Viewer</title>
+<style>
+  :root {
+    --bg: #040814; --panel: #0b1326; --border: #1e3152;
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --red: #ef4444; --gold: #facc15;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, sans-serif; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 12px 20px; background: #070d1d; border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; color: #f8fafc; }
+  .brand span { color: var(--cyan); font-family: "JetBrains Mono", monospace; font-size: 12px; margin-left: 8px; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav a {
+    color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border); background: #0d172e;
+  }
+  .nav a:hover, .nav a.active { color: #fff; border-color: var(--cyan); background: #102344; }
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 16px 20px 28px; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 22px; color: #f8fafc; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .controls {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding: 10px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px;
+  }
+  button {
+    background: #132544; color: #e2e8f0; border: 1px solid #2b4c7e; border-radius: 6px;
+    padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); color: #fff; }
+  button.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+  .scrub-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 260px; }
+  input[type=range] { flex: 1; accent-color: var(--gold); }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+  label.chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .stage {
+    position: relative; background: #040814; border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  }
+  canvas#view3d { display: block; width: 100%; height: 640px; cursor: grab; }
+  canvas#view3d:active { cursor: grabbing; }
+  .hud-stats {
+    position: absolute; left: 14px; top: 14px; background: rgba(7,13,29,0.86);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; pointer-events: none;
+    font-size: 12px; line-height: 1.55; max-width: 340px;
+  }
+  .hud-stats b { color: #f8fafc; }
+  .badge-gold { color: var(--gold); font-weight: 700; }
+  .badge-cyan { color: var(--cyan); font-weight: 700; }
+  .badge-red { color: var(--red); font-weight: 700; }
+  .hint {
+    position: absolute; right: 14px; bottom: 12px; font-size: 11px; color: var(--muted);
+    background: rgba(7,13,29,0.82); padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border); pointer-events: none;
+  }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; color: var(--cyan); font-family: "JetBrains Mono", monospace; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">THE GANYMEDE NEXUS <span>SPACETIME WAKE HELIX</span></div>
+  <div class="nav">
+    <a href="warp_fleet_timeline.html">Fleet Timeline</a>
+    <a href="warp_spacetime_helix.html" class="active">Spacetime Helix</a>
+    <a href="blueprint_ascendancy_cruiser.html">Cruiser Blueprint</a>
+    <a href="blueprint_spaceport_accelerator.html">Spaceport Blueprint</a>
+    <a href="outline/The_Ganymede_Nexus_Master_Outline_Technical_Appendix.pdf">Master Outline PDF</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="header-row">
+    <div>
+      <h1>6-Year Helical Orbital Signature &amp; Warp-Bubble Spacetime Wakes</h1>
+      <div class="sub">Earth (<span style="color:#38bdf8">blue</span>, 1.00 yr/orbit) and Mars (<span style="color:#ef4444">red</span>, 1.88 yr/orbit) along the Sun's galactic trajectory — exact 38-launch <span style="color:#facc15">yellow</span> warp wakes (Y−1.5 → Y+4.5)</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPlay" class="primary">▶ Play 6-Year Evolution</button>
+    <button id="btnReset">Reset View</button>
+    <button id="btnAxial">Face-On Axial View</button>
+    <div class="scrub-wrap">
+      <span class="mono" style="color:var(--gold);min-width:92px;" id="lblTime">Year +4.50</span>
+      <input type="range" id="timeSlider" min="-1.5" max="4.5" step="0.01" value="4.5" />
+    </div>
+    <label class="chk"><input type="checkbox" id="chkEM" checked /> Earth↔Mars Web</label>
+    <label class="chk"><input type="checkbox" id="chkOut" checked /> Deep-System Wakes</label>
+    <label class="chk"><input type="checkbox" id="chkLabels" checked /> Epoch Labels</label>
+  </div>
+
+  <div class="stage">
+    <canvas id="view3d"></canvas>
+    <div class="hud-stats" id="hudStats"></div>
+    <div class="hint">Drag to rotate 3D · Scroll to zoom · Scrub timeline to watch yellow wakes emerge after Year 0.0</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="card">
+      <h3>WHY A NESTED HELIX?</h3>
+      As the Sun orbits the Milky Way roughly face-on to the ecliptic plane, Earth (1.000 yr/orbit) and Mars (1.881 yr/orbit) trace two nested helical trajectories through galactic spacetime. Before Launch #1 (Y−1.5 to Y0.0), only the pristine blue and red helices exist.
+    </div>
+    <div class="card">
+      <h3>WARP-BUBBLE SPACETIME ETCHINGS</h3>
+      Every warp-bubble transit leaves a persistent metric wake (yellow). Starting with the 0.10c Prototype at Year 0.0 and accelerating across 36 Ascendancy-class runs (0.23c), Earth↔Mars chords and outer-system rays weave an unmistakable glowing web across the solar system.
+    </div>
+    <div class="card">
+      <h3>GANYMEDIAN DETECTION SIGNATURE</h3>
+      From outside the inner system, the abrupt transition from quiet planetary helices to a dense, tangled yellow wake web alerted the Ganymedians to humanity's sudden acquisition of metric-warping capability — triggering their existential-threat assessment.
+    </div>
+  </div>
+</div>
+
+<script>
+const MISSIONS = [{"ref":1,"origin":"Mars","dest":"Jupiter","loiterM":0.0338,"loiterStr":"1 sol","rtHours":14.74,"distAU":5.32,"durM":0.0539,"speedC":0.1,"mission":"Jupiter O-1","type":"O","delivers":null,"seq":1,"ship":"Prototype","startM":0.0,"endM":0.054,"refitEndM":2.054},{"ref":2,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":4.68,"distAU":1.69,"durM":0.0393,"speedC":0.1,"mission":"Resupply","type":"RESUPPLY","delivers":null,"seq":2,"ship":"Prototype","startM":6.0,"endM":6.039,"refitEndM":8.039},{"ref":3,"origin":"Earth","dest":"Jupiter","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":6.33,"distAU":5.25,"durM":0.0415,"speedC":0.23,"mission":"Jupiter O-2","type":"O","delivers":null,"seq":3,"ship":"USSC Ascendancy","startM":12.0,"endM":12.041,"refitEndM":14.041},{"ref":8,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply + USSC Marseillaise-M1 delivery","type":"DELIVERY","delivers":"USSC Marseillaise-M1","seq":4,"ship":"USSC Ascendancy","startM":14.041,"endM":14.077,"refitEndM":16.077},{"ref":4,"origin":"Mars","dest":"Venus","loiterM":0.0338,"loiterStr":"1 sol","rtHours":1.94,"distAU":1.61,"durM":0.0364,"speedC":0.23,"mission":"Venus O-1","type":"O","delivers":null,"seq":5,"ship":"USSC Marseillaise-M1","startM":14.291,"endM":14.328,"refitEndM":16.328},{"ref":5,"origin":"Mars","dest":"Saturn","loiterM":3.0,"loiterStr":"3 months","rtHours":11.62,"distAU":9.64,"durM":3.0159,"speedC":0.23,"mission":"Saturn HO-1","type":"HO","delivers":null,"seq":6,"ship":"USSC Marseillaise-M1","startM":16.328,"endM":19.344,"refitEndM":21.344},{"ref":9,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply + USSC Arromanches-M2 delivery","type":"DELIVERY","delivers":"USSC Arromanches-M2","seq":7,"ship":"USSC Ascendancy","startM":16.578,"endM":16.613,"refitEndM":18.613},{"ref":6,"origin":"Mars","dest":"Titan","loiterM":0.0338,"loiterStr":"1 sol","rtHours":11.62,"distAU":9.64,"durM":0.0497,"speedC":0.23,"mission":"Titan O-1","type":"O","delivers":null,"seq":8,"ship":"USSC Arromanches-M2","startM":16.828,"endM":16.878,"refitEndM":18.878},{"ref":7,"origin":"Earth","dest":"Titan","loiterM":3.0,"loiterStr":"3 months","rtHours":11.58,"distAU":9.61,"durM":3.0159,"speedC":0.23,"mission":"Titan HL-1","type":"HL","delivers":null,"seq":9,"ship":"USSC Bois Belleau-E2","startM":18.0,"endM":21.016,"refitEndM":23.016},{"ref":10,"origin":"Mars","dest":"Earth","loiterM":0.0338,"loiterStr":"1 sol","rtHours":2.03,"distAU":1.69,"durM":0.0365,"speedC":0.23,"mission":"Sample/personnel return","type":"RETURN","delivers":null,"seq":10,"ship":"USSC Arromanches-M2","startM":18.878,"endM":18.914,"refitEndM":20.914},{"ref":11,"origin":"Earth","dest":"Jupiter","loiterM":3.0,"loiterStr":"3 months","rtHours":6.33,"distAU":5.25,"durM":3.0087,"speedC":0.23,"mission":"Jupiter HO-1","type":"HO","delivers":null,"seq":11,"ship":"USSC Ascendancy","startM":19.128,"endM":22.136,"refitEndM":24.136},{"ref":12,"origin":"Earth","dest":"Io","loiterM":4.0,"loiterStr":"4 months","rtHours":6.33,"distAU":5.25,"durM":4.0087,"speedC":0.23,"mission":"Io HL-1","type":"HL","delivers":null,"seq":12,"ship":"USSC Bois Belleau-E2","startM":23.016,"endM":27.025,"refitEndM":29.025},{"ref":13,"origin":"Mars","dest":"Ceres","loiterM":0.0338,"loiterStr":"1 sol","rtHours":3.59,"distAU":2.98,"durM":0.0387,"speedC":0.23,"mission":"Ceres O-1","type":"O","delivers":null,"seq":13,"ship":"USSC Arromanches-M2","startM":23.266,"endM":23.305,"refitEndM":25.305},{"ref":14,"origin":"Mars","dest":"Ceres","loiterM":2.0,"loiterStr":"2 months","rtHours":3.59,"distAU":2.98,"durM":2.0049,"speedC":0.23,"mission":"Ceres HL-1","type":"HL","delivers":null,"seq":14,"ship":"USSC Marseillaise-M1","startM":23.516,"endM":25.521,"refitEndM":27.521},{"ref":15,"origin":"Earth","dest":"Uranus","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":23.16,"distAU":19.21,"durM":0.0646,"speedC":0.23,"mission":"Uranus O-1","type":"O","delivers":null,"seq":15,"ship":"USSC Ascendancy","startM":24.136,"endM":24.201,"refitEndM":26.201},{"ref":22,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply (1/5) + USSC Kearsarge-M3 delivery","type":"DELIVERY","delivers":"USSC Kearsarge-M3","seq":16,"ship":"USSC Ascendancy","startM":26.201,"endM":26.236,"refitEndM":28.236},{"ref":16,"origin":"Earth","dest":"Uranus","loiterM":4.0,"loiterStr":"4 months","rtHours":23.16,"distAU":19.21,"durM":4.0317,"speedC":0.23,"mission":"Uranus HO-1","type":"HO","delivers":null,"seq":17,"ship":"USSC Ascendancy","startM":28.236,"endM":32.268,"refitEndM":34.268},{"ref":17,"origin":"Mars","dest":"Enceladus","loiterM":3.0,"loiterStr":"3 months","rtHours":11.62,"distAU":9.64,"durM":3.0159,"speedC":0.23,"mission":"Enceladus HL-1","type":"HL","delivers":null,"seq":18,"ship":"USSC Arromanches-M2","startM":28.486,"endM":31.502,"refitEndM":33.502},{"ref":18,"origin":"Mars","dest":"Neptune","loiterM":4.0,"loiterStr":"4 months","rtHours":36.24,"distAU":30.07,"durM":4.0496,"speedC":0.23,"mission":"Neptune HO-1","type":"HO","delivers":null,"seq":19,"ship":"USSC Kearsarge-M3","startM":28.736,"endM":32.786,"refitEndM":34.786},{"ref":19,"origin":"Mars","dest":"Pluto","loiterM":0.0338,"loiterStr":"1 sol","rtHours":47.61,"distAU":39.5,"durM":0.0989,"speedC":0.23,"mission":"Pluto O-1","type":"O","delivers":null,"seq":20,"ship":"USSC Marseillaise-M1","startM":28.986,"endM":29.085,"refitEndM":31.085},{"ref":20,"origin":"Mars","dest":"Saturn","loiterM":5.0,"loiterStr":"5 months","rtHours":11.62,"distAU":9.64,"durM":5.0159,"speedC":0.23,"mission":"Saturn HO-2","type":"HO","delivers":null,"seq":21,"ship":"USSC Marseillaise-M1","startM":31.085,"endM":36.101,"refitEndM":38.101},{"ref":21,"origin":"Earth","dest":"Jupiter","loiterM":4.0,"loiterStr":"4 months","rtHours":6.33,"distAU":5.25,"durM":4.0087,"speedC":0.23,"mission":"Jupiter HO-2","type":"HO","delivers":null,"seq":22,"ship":"USSC Bois Belleau-E2","startM":31.335,"endM":35.344,"refitEndM":37.344},{"ref":22,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply (2/5)","type":"RESUPPLY","delivers":null,"seq":23,"ship":"USSC Ascendancy","startM":34.268,"endM":34.304,"refitEndM":36.304},{"ref":22,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply (3/5)","type":"RESUPPLY","delivers":null,"seq":24,"ship":"USSC Ascendancy","startM":36.304,"endM":36.339,"refitEndM":38.339},{"ref":22,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply (4/5)","type":"RESUPPLY","delivers":null,"seq":25,"ship":"USSC Bois Belleau-E2","startM":37.344,"endM":37.38,"refitEndM":39.38},{"ref":22,"origin":"Earth","dest":"Mars","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":2.03,"distAU":1.69,"durM":0.0356,"speedC":0.23,"mission":"Resupply (5/5)","type":"RESUPPLY","delivers":null,"seq":26,"ship":"USSC Ascendancy","startM":38.339,"endM":38.375,"refitEndM":40.375},{"ref":23,"origin":"Mars","dest":"Ceres","loiterM":0.0338,"loiterStr":"1 sol","rtHours":3.59,"distAU":2.98,"durM":0.0387,"speedC":0.23,"mission":"Ceres O-2","type":"O","delivers":null,"seq":27,"ship":"USSC Arromanches-M2","startM":38.589,"endM":38.628,"refitEndM":40.628},{"ref":24,"origin":"Earth","dest":"Uranus","loiterM":5.0,"loiterStr":"5 months","rtHours":23.16,"distAU":19.21,"durM":5.0317,"speedC":0.23,"mission":"Uranus HO-2","type":"HO","delivers":null,"seq":28,"ship":"USSC Bois Belleau-E2","startM":39.38,"endM":44.411,"refitEndM":46.411},{"ref":25,"origin":"Earth","dest":"Mercury","loiterM":0.0329,"loiterStr":"1 Earth day","rtHours":1.25,"distAU":1.04,"durM":0.0346,"speedC":0.23,"mission":"Mercury O-1","type":"O","delivers":null,"seq":29,"ship":"USSC Ascendancy","startM":40.375,"endM":40.41,"refitEndM":42.41},{"ref":26,"origin":"Mars","dest":"Earth","loiterM":0.0338,"loiterStr":"1 sol","rtHours":2.03,"distAU":1.69,"durM":0.0365,"speedC":0.23,"mission":"Personnel exchange (1/5)","type":"RETURN","delivers":null,"seq":30,"ship":"USSC Kearsarge-M3","startM":40.625,"endM":40.662,"refitEndM":42.662},{"ref":26,"origin":"Mars","dest":"Earth","loiterM":0.0338,"loiterStr":"1 sol","rtHours":2.03,"distAU":1.69,"durM":0.0365,"speedC":0.23,"mission":"Personnel exchange (2/5)","type":"RETURN","delivers":null,"seq":31,"ship":"USSC Marseillaise-M1","startM":40.875,"endM":40.912,"refitEndM":42.912},{"ref":26,"origin":"Mars","dest":"Earth","loiterM":0.0338,"loiterStr":"1 sol","rtHours":2.03,"distAU":1.69,"durM":0.0365,"speedC":0.23,"mission":"Personnel exchange (3/5)","type":"RETURN","delivers":null,"seq":32,"ship":"USSC Arromanches-M2","startM":41.125,"endM":41.162,"refitEndM":43.162},{"ref":26,"origin":"Mars","dest":"Earth","loiterM":0.0338,"loiterStr":"1 sol","rtHours":2.03,"distAU":1.69,"durM":0.0365,"speedC":0.23,"mission":"Personnel exchange (4/5)","type":"RETURN","delivers":null,"seq":33,"ship":"USSC Kearsarge-M3","startM":42.662,"endM":42.698,"refitEndM":44.698},{"ref":26,"origin":"Mars","dest":"Earth","loiterM":0.0338,"loiterStr":"1 sol","rtHours":2.03,"distAU":1.69,"durM":0.0365,"speedC":0.23,"mission":"Personnel exchange (5/5)","type":"RETURN","delivers":null,"seq":34,"ship":"USSC Marseillaise-M1","startM":42.912,"endM":42.948,"refitEndM":44.948},{"ref":27,"origin":"Mars","dest":"Ganymede","loiterM":0.0338,"loiterStr":"1 sol","rtHours":6.41,"distAU":5.32,"durM":0.0425,"speedC":0.23,"mission":"Ganymede O-1","type":"O","delivers":null,"seq":35,"ship":"USSC Arromanches-M2","startM":43.162,"endM":43.204,"refitEndM":45.204},{"ref":28,"origin":"Mars","dest":"Callisto","loiterM":2.0,"loiterStr":"2 months","rtHours":6.41,"distAU":5.32,"durM":2.0088,"speedC":0.23,"mission":"Callisto HL-1","type":"HL","delivers":null,"seq":36,"ship":"USSC Kearsarge-M3","startM":44.698,"endM":46.707,"refitEndM":48.707},{"ref":29,"origin":"Mars","dest":"Ganymede","loiterM":3.0,"loiterStr":"3 months","rtHours":6.41,"distAU":5.32,"durM":3.0088,"speedC":0.23,"mission":"Ganymede HL-1","type":"HL","delivers":null,"seq":37,"ship":"USSC Marseillaise-M1","startM":44.948,"endM":47.957,"refitEndM":49.957},{"ref":29,"origin":"Mars","dest":"Ganymede","loiterM":3.0,"loiterStr":"3 months","rtHours":6.41,"distAU":5.32,"durM":3.0088,"speedC":0.23,"mission":"Ganymede HL-2","type":"HL","delivers":null,"seq":38,"ship":"USSC Arromanches-M2","startM":45.204,"endM":48.213,"refitEndM":50.213}];
+
+const T_EARTH = 1.0000, T_MARS = 1.8808;
+const R_EARTH = 1.25, R_MARS = 2.05;
+const PHI0_E = 0.35, PHI0_M = 1.75;
+const DEST_R = {
+  Mercury: 0.55, Venus: 0.90, Ceres: 2.65,
+  Jupiter: 3.20, Io: 3.28, Ganymede: 3.45, Callisto: 3.38,
+  Saturn: 3.80, Titan: 3.88, Enceladus: 3.85,
+  Uranus: 4.25, Neptune: 4.55, Pluto: 4.85
+};
+
+function posBody(name, tYr) {
+  const T = name === "Earth" ? T_EARTH : T_MARS;
+  const R = name === "Earth" ? R_EARTH : R_MARS;
+  const phi = name === "Earth" ? PHI0_E : PHI0_M;
+  const a = 2 * Math.PI * tYr / T + phi;
+  return [tYr, R * Math.cos(a), R * Math.sin(a)];
+}
+
+function destAz(seq, dest) {
+  let seed = seq * 137;
+  for (let i = 0; i < dest.length; i++) seed += dest.charCodeAt(i) * (i + 1);
+  return (seed * 2.399963229728653) % (2 * Math.PI);
+}
+
+// Precompute exact 3D wake segments for all 38 missions
+const WAKES = MISSIONS.map(m => {
+  const t0 = m.startM / 12.0;
+  const t1 = m.endM / 12.0;
+  const dur = Math.max(0, t1 - t0);
+  const dt = Math.min((m.rtHours / 2.0) / 8766.0, dur * 0.45);
+  const tArr = t0 + dt;
+  const tDep = Math.max(tArr, t1 - dt);
+  const p0 = posBody(m.origin, t0);
+  if (m.dest === "Earth" || m.dest === "Mars") {
+    const pArr = posBody(m.dest, tArr);
+    const pDep = posBody(m.dest, tDep);
+    const pRet = posBody(m.origin, t1);
+    return { kind: "em", t0, tArr, tDep, t1, m, segs: [[p0, pArr], [pDep, pRet]] };
+  } else {
+    const r = DEST_R[m.dest] || 3.3;
+    const az = destAz(m.seq, m.dest);
+    const pOut = [tArr, r * Math.cos(az), r * Math.sin(az)];
+    const az2 = az + (m.loiterM >= 1.0 ? 0.18 : 0.04);
+    const pLoitEnd = [tDep, r * Math.cos(az2), r * Math.sin(az2)];
+    const pRet = posBody(m.origin, t1);
+    return { kind: m.dest === "Ganymede" ? "ganymede" : "outer", t0, tArr, tDep, t1, m, pOut, segs: [[p0, pOut], [pLoitEnd, pRet]] };
+  }
+});
+
+const canvas = document.getElementById("view3d");
+const ctx = canvas.getContext("2d");
+let yaw = -0.48, pitch = 0.34, zoom = 1.08;
+let curT = 4.5, playing = false, dragging = false, lastX = 0, lastY = 0;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", () => { resize(); render(); });
+
+function proj(pt, W, H) {
+  // Center time axis around t = 1.5
+  let x = (pt[0] - 1.5) * 1.95;
+  let y = pt[1];
+  let z = pt[2];
+  // Rotate around Z (yaw) then X (pitch)
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const x1 = x * cy - y * sy;
+  const y1 = x * sy + y * cy;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const z2 = z * cp - y1 * sp;
+  const y2 = z * sp + y1 * cp;
+  const dist = 19.0 / zoom;
+  const scale = (Math.min(W, H) * 0.92) / (dist + y2);
+  return [W * 0.5 + x1 * scale, H * 0.52 - z2 * scale, y2];
+}
+
+function drawLine3D(a, b, col, lw, alpha, W, H) {
+  const pa = proj(a, W, H), pb = proj(b, W, H);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = col;
+  ctx.lineWidth = lw;
+  ctx.beginPath();
+  ctx.moveTo(pa[0], pa[1]);
+  ctx.lineTo(pb[0], pb[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function render() {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  ctx.fillStyle = "#040814";
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle starfield
+  ctx.fillStyle = "rgba(203,213,225,0.35)";
+  for (let i = 0; i < 95; i++) {
+    const sx = ((i * 7919) % 1000) / 1000 * W;
+    const sy = ((i * 6271) % 1000) / 1000 * H;
+    ctx.fillRect(sx, sy, 1.3, 1.3);
+  }
+
+  // Solar galactic axis
+  drawLine3D([-1.5, 0, 0], [4.5, 0, 0], "#475569", 1.2, 0.55, W, H);
+
+  // Reference rings at Y-1.5, Y0.0, Y+4.5
+  for (const [tRef, col] of [[-1.5, "#334155"], [0.0, "#facc15"], [4.5, "#334155"]]) {
+    ctx.save();
+    ctx.strokeStyle = col; ctx.globalAlpha = tRef === 0 ? 0.35 : 0.22; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let k = 0; k <= 64; k++) {
+      const th = (k / 64) * Math.PI * 2;
+      const p = proj([tRef, R_MARS * Math.cos(th), R_MARS * Math.sin(th)], W, H);
+      if (k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw Earth (blue) and Mars (red) helices up to curT
+  function drawHelix(name, glowCol, coreCol) {
+    const steps = Math.max(2, Math.floor((curT + 1.5) * 160));
+    for (const [lw, alp, col] of [[6, 0.16, glowCol], [2.2, 0.96, coreCol]]) {
+      ctx.save();
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.globalAlpha = alp;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = -1.5 + (curT + 1.5) * (i / steps);
+        const p = proj(posBody(name, t), W, H);
+        if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    // Current planet marker dot
+    const curP = proj(posBody(name, curT), W, H);
+    ctx.beginPath(); ctx.arc(curP[0], curP[1], 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = coreCol; ctx.fill();
+  }
+
+  drawHelix("Mars", "#f87171", "#ef4444");
+  drawHelix("Earth", "#38bdf8", "#38bdf8");
+
+  // Draw active yellow warp wakes up to curT
+  const showEM = document.getElementById("chkEM").checked;
+  const showOut = document.getElementById("chkOut").checked;
+  let activeCount = 0, lastM = null;
+
+  function lerp3(a, b, f) {
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  }
+
+  for (const w of WAKES) {
+    if (w.t0 > curT) continue;
+    activeCount++;
+    lastM = w.m;
+    if (w.kind === "em" && !showEM) continue;
+    if (w.kind !== "em" && !showOut) continue;
+    const isGan = w.kind === "ganymede";
+    const outFrac = w.tArr > w.t0 ? Math.min(1, (curT - w.t0) / (w.tArr - w.t0)) : 1;
+    const outEnd = lerp3(w.segs[0][0], w.segs[0][1], outFrac);
+    drawLine3D(w.segs[0][0], outEnd, isGan ? "#fef08a" : "#facc15", 4.0, 0.22, W, H);
+    drawLine3D(w.segs[0][0], outEnd, isGan ? "#ffffff" : "#fde047", isGan ? 1.8 : 1.25, 0.92, W, H);
+    if (curT >= w.tDep) {
+      const retFrac = w.t1 > w.tDep ? Math.min(1, (curT - w.tDep) / (w.t1 - w.tDep)) : 1;
+      const retEnd = lerp3(w.segs[1][0], w.segs[1][1], retFrac);
+      drawLine3D(w.segs[1][0], retEnd, "#f59e0b", 1.0, 0.72, W, H);
+    }
+    if (isGan && curT >= w.tArr) {
+      const gp = proj(w.pOut, W, H);
+      ctx.beginPath(); ctx.arc(gp[0], gp[1], 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#fef08a"; ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+  }
+
+  // Epoch labels
+  if (document.getElementById("chkLabels").checked) {
+    ctx.font = "700 11px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    for (const [tL, zL, txt, col] of [
+      [-0.85, 2.8, "PRE-BUILD (Y−1.5→Y0): ZERO WAKES", "#94a3b8"],
+      [0.0, -2.8, "▲ LAUNCH #1 (Y0.0): FIRST WARP WAKE", "#fde047"],
+      [2.6, 3.6, "ASCENDANCY WEB (Y1→Y4): 38 LAUNCHES", "#fbbf24"]
+    ]) {
+      const lp = proj([tL, 0, zL], W, H);
+      ctx.fillStyle = col;
+      ctx.fillText(txt, lp[0], lp[1]);
+    }
+  }
+
+  // Update HUD stats box
+  document.getElementById("lblTime").textContent = `Year ${curT >= 0 ? "+" : ""}${curT.toFixed(2)}`;
+  const phase = curT < 0 ? "Pre-Build Quiet Epoch (No Warp Wakes)" : (activeCount < 38 ? "Active Warp Exploration" : "Full 38-Launch Spacetime Web Complete");
+  document.getElementById("hudStats").innerHTML =
+    `<div><b>Epoch:</b> <span class="badge-gold">${phase}</span></div>` +
+    `<div><b>Warp Wakes Logged:</b> <span class="badge-gold">${activeCount} / 38</span></div>` +
+    `<div><b>Helices:</b> <span class="badge-cyan">Earth (1.00 yr)</span> · <span class="badge-red">Mars (1.88 yr)</span></div>` +
+    (lastM ? `<div style="margin-top:4px;color:#cbd5e1;"><b>Latest Launch #${lastM.seq}:</b> ${lastM.ship} (${lastM.origin} → ${lastM.dest}, ${lastM.mission})</div>` : `<div style="margin-top:4px;color:#94a3b8;">Prototype under construction; solar system spacetime undisturbed.</div>`);
+}
+
+// Pointer drag & wheel zoom
+canvas.addEventListener("mousedown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lastX) * 0.007;
+  pitch = Math.max(-1.45, Math.min(1.45, pitch + (e.clientY - lastY) * 0.007));
+  lastX = e.clientX; lastY = e.clientY;
+  render();
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom = Math.max(0.55, Math.min(2.4, zoom * (e.deltaY > 0 ? 0.93 : 1.07)));
+  render();
+}, { passive: false });
+
+document.getElementById("timeSlider").addEventListener("input", e => {
+  curT = parseFloat(e.target.value);
+  playing = false;
+  document.getElementById("btnPlay").textContent = "▶ Play 6-Year Evolution";
+  render();
+});
+document.getElementById("btnPlay").addEventListener("click", () => {
+  if (!playing && curT >= 4.49) curT = -1.5;
+  playing = !playing;
+  document.getElementById("btnPlay").textContent = playing ? "⏸ Pause" : "▶ Play 6-Year Evolution";
+});
+document.getElementById("btnReset").addEventListener("click", () => { yaw = -0.48; pitch = 0.34; zoom = 1.08; render(); });
+document.getElementById("btnAxial").addEventListener("click", () => { yaw = Math.PI / 2; pitch = 0.0; zoom = 1.12; render(); });
+for (const id of ["chkEM", "chkOut", "chkLabels"]) document.getElementById(id).addEventListener("change", render);
+
+function tick() {
+  if (playing) {
+    curT += 0.015;
+    if (curT >= 4.5) { curT = 4.5; playing = false; document.getElementById("btnPlay").textContent = "▶ Play 6-Year Evolution"; }
+    document.getElementById("timeSlider").value = curT.toFixed(2);
+    render();
+  }
+  requestAnimationFrame(tick);
+}
+
+resize();
+render();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
